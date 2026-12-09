@@ -20,6 +20,7 @@ import {
   buildProductSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AddSpeciesToQuoteButton } from "@/components/sections/OpenQuoteButton";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
@@ -41,7 +42,11 @@ export async function generateMetadata({
     title: species.metaTitle,
     description: species.metaDesc,
     path: `/plants/${species.slug}`,
-    keywords: [...species.keywords, species.botanicalName, ...species.commonAliases],
+    keywords: [
+      ...species.keywords,
+      species.botanicalName,
+      ...species.commonAliases,
+    ],
     image: species.image,
     imageAlt: species.imageAlt,
   });
@@ -71,14 +76,13 @@ export default async function PlantDetailPage({
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={buildProductSchema(species)} />
 
-      {/* Top Dark Product Header */}
-      <section className="bg-[#0c1f17] text-white py-10 sm:py-14 border-b border-emerald-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
+        <Container>
           <Breadcrumbs items={breadcrumbs} dark />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-2">
             <div className="lg:col-span-5">
-              <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-emerald-800/70 shadow-2xl bg-stone-900">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/12 bg-[#162b20]">
                 <Image
                   src={species.image}
                   alt={species.imageAlt}
@@ -91,68 +95,67 @@ export default async function PlantDetailPage({
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-emerald-900 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider border border-emerald-700/60">
+              <div className="flex flex-wrap items-center gap-3 text-[12px]">
+                <span className="px-3 py-1 rounded-md bg-[#162b20] text-[#f2ede4] border border-white/12 font-medium">
                   {species.categoryLabel}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-mono font-bold">
-                  IN STOCK • FARM-GATE READY
+                <span className="text-[#d9a02e] font-medium">
+                  In stock • Farm-gate ready
                 </span>
               </div>
 
               <div>
-                <p className="text-sm font-mono italic text-emerald-300">
-                  {species.botanicalName} • Family: {species.family}
+                <p className="text-[13px] font-mono text-[#b8b4aa]">
+                  {species.botanicalName} • Family {species.family}
                 </p>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-white mt-1 leading-tight">
+                <h1 className="text-[32px] sm:text-[44px] font-display font-medium text-[#f2ede4] mt-1 leading-[1.1]">
                   {species.name}
                 </h1>
                 {species.commonAliases.length > 0 && (
-                  <p className="text-xs text-stone-400 font-mono mt-1.5">
-                    Also known as: {species.commonAliases.join(" • ")}
+                  <p className="text-[13px] text-[#8b887e] mt-1.5">
+                    Also known as: {species.commonAliases.join(", ")}
                   </p>
                 )}
               </div>
 
-              <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-[#b8b4aa] text-[15px] leading-relaxed">
                 {species.description}
               </p>
 
-              {/* Pricing Tiers */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="bg-emerald-950/80 p-4 rounded-xl border border-emerald-800/60">
-                  <span className="text-emerald-300 block text-[10px] uppercase">
-                    Wholesale Bulk Range
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px] tabular-nums">
+                <div className="bg-[#162b20] p-4 rounded-xl border border-white/10">
+                  <span className="text-[#8b887e] block text-[12px]">
+                    Wholesale range
                   </span>
-                  <strong className="text-xl text-amber-300 block mt-1">
-                    ₹{species.wholesalePriceMin} – ₹{species.wholesalePriceMax}
+                  <strong className="text-[20px] font-mono font-medium text-[#d9a02e] block mt-1">
+                    ₹{species.wholesalePriceMin}–₹{species.wholesalePriceMax}
                   </strong>
-                  <span className="text-[11px] text-stone-400">
+                  <span className="text-[12px] text-[#b8b4aa]">
                     MOQ: {species.moq}+ units
                   </span>
                 </div>
 
-                <div className="bg-emerald-950/80 p-4 rounded-xl border border-emerald-800/60">
-                  <span className="text-emerald-300 block text-[10px] uppercase">
-                    Retail / Home Garden
+                <div className="bg-[#162b20] p-4 rounded-xl border border-white/10">
+                  <span className="text-[#8b887e] block text-[12px]">
+                    Home garden retail
                   </span>
-                  <strong className="text-xl text-white block mt-1">
+                  <strong className="text-[20px] font-mono font-medium text-[#f2ede4] block mt-1">
                     From ₹{species.retailPriceMin}
                   </strong>
-                  <span className="text-[11px] text-stone-400">
+                  <span className="text-[12px] text-[#b8b4aa]">
                     Single &amp; villa packs
                   </span>
                 </div>
 
-                <div className="bg-emerald-950/80 p-4 rounded-xl border border-emerald-800/60">
-                  <span className="text-emerald-300 block text-[10px] uppercase">
-                    17ft Container Payload
+                <div className="bg-[#162b20] p-4 rounded-xl border border-white/10">
+                  <span className="text-[#8b887e] block text-[12px]">
+                    17ft truck payload
                   </span>
-                  <strong className="text-xl text-white block mt-1">
+                  <strong className="text-[20px] font-mono font-medium text-[#f2ede4] block mt-1">
                     ~{species.truckCapacityPer17ft.toLocaleString("en-IN")}
                   </strong>
-                  <span className="text-[11px] text-stone-400">
-                    Units per Eicher truck
+                  <span className="text-[12px] text-[#b8b4aa]">
+                    Units per Eicher load
                   </span>
                 </div>
               </div>
@@ -165,53 +168,50 @@ export default async function PlantDetailPage({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-2 border border-emerald-700"
+                  className="h-10 px-4 rounded-lg bg-[#162b20] hover:bg-[#1e372a] text-[#f2ede4] font-medium text-[13px] inline-flex items-center gap-2 border border-white/12 transition-colors duration-150"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-300" />
-                  <span>Ask Live Yard Photo on WhatsApp</span>
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Ask live yard photo</span>
                 </a>
               </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Botanical Specification & Care Matrix */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 space-y-6">
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-2xs space-y-5">
-            <h2 className="text-2xl font-extrabold font-display text-stone-950">
-              Agronomy, Planting &amp; Care Blueprint
+      <section className="py-16 bg-[#f7f4ee]">
+        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-7 bg-[#fdfbf7] rounded-2xl p-6 sm:p-8 border border-[#1f1b16]/10 space-y-5">
+            <h2 className="text-[24px] font-display font-medium text-[#1a1d19]">
+              Agronomy, planting &amp; care sheet
             </h2>
 
-            <div className="space-y-4 text-sm text-stone-700 leading-relaxed">
+            <div className="space-y-4 text-[14px] text-[#4c534a] leading-relaxed">
               <div>
-                <h3 className="font-bold text-stone-950 flex items-center gap-2 mb-1">
-                  <Sprout className="w-4 h-4 text-emerald-700" />
-                  Transplanting &amp; Ongoing Care
+                <h3 className="font-medium text-[#1a1d19] flex items-center gap-2 mb-1">
+                  <Sprout className="w-4 h-4 text-[#195e3d]" strokeWidth={1.5} />
+                  Transplanting &amp; care
                 </h3>
                 <p>{species.careInstructions}</p>
               </div>
 
-              <div className="pt-3 border-t border-stone-100">
-                <h3 className="font-bold text-stone-950 mb-1">
-                  Recommended Planting Spacing &amp; Layout
+              <div className="pt-4 border-t border-[#1f1b16]/10">
+                <h3 className="font-medium text-[#1a1d19] mb-1">
+                  Recommended planting spacing
                 </h3>
                 <p>{species.plantingSpacing}</p>
               </div>
 
-              <div className="pt-3 border-t border-stone-100">
-                <h3 className="font-bold text-stone-950 mb-1">
-                  Ideal Climate Zones &amp; Primary Applications
+              <div className="pt-4 border-t border-[#1f1b16]/10 space-y-2">
+                <h3 className="font-medium text-[#1a1d19]">
+                  Primary applications &amp; climate zones
                 </h3>
-                <p>
-                  <strong>Applications:</strong> {species.primaryUse}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-2">
+                <p>{species.primaryUse}</p>
+                <div className="flex flex-wrap gap-2 pt-1">
                   {species.climateZones.map((zone) => (
                     <span
                       key={zone}
-                      className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-mono"
+                      className="px-2.5 py-1 rounded-md bg-[#f7f4ee] text-[#1a1d19] border border-[#1f1b16]/10 text-[12px]"
                     >
                       {zone}
                     </span>
@@ -220,60 +220,55 @@ export default async function PlantDetailPage({
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Technical Specs Card */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs space-y-4">
-            <h2 className="text-xl font-bold font-display text-stone-950 border-b border-stone-100 pb-3">
-              Technical Nursery Specifications
+          <div className="lg:col-span-5 bg-[#fdfbf7] rounded-2xl p-6 border border-[#1f1b16]/10 space-y-4">
+            <h2 className="text-[20px] font-display font-medium text-[#1a1d19] border-b border-[#1f1b16]/10 pb-3">
+              Technical specifications
             </h2>
-            <dl className="space-y-3 text-xs font-mono">
-              <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
-                <dt className="text-stone-500 flex items-center gap-1.5">
-                  <Ruler className="w-3.5 h-3.5 text-emerald-700" />
-                  Dispatch Height Range
+            <dl className="space-y-3 text-[13px] tabular-nums">
+              <div className="flex justify-between gap-4 py-1.5 border-b border-[#1f1b16]/8">
+                <dt className="text-[#6c7469] flex items-center gap-2">
+                  <Ruler className="w-4 h-4" strokeWidth={1.5} />
+                  Height range
                 </dt>
-                <dd className="font-bold text-stone-950 text-right">
+                <dd className="font-mono text-[#1a1d19] text-right">
                   {species.heightRange}
                 </dd>
               </div>
-              <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
-                <dt className="text-stone-500 flex items-center gap-1.5">
-                  <Sun className="w-3.5 h-3.5 text-amber-500" />
-                  Sunlight Exposure
+              <div className="flex justify-between gap-4 py-1.5 border-b border-[#1f1b16]/8">
+                <dt className="text-[#6c7469] flex items-center gap-2">
+                  <Sun className="w-4 h-4" strokeWidth={1.5} />
+                  Sunlight
                 </dt>
-                <dd className="font-bold text-stone-950 text-right">
+                <dd className="font-mono text-[#1a1d19] text-right">
                   {species.sunlight}
                 </dd>
               </div>
-              <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
-                <dt className="text-stone-500 flex items-center gap-1.5">
-                  <Droplets className="w-3.5 h-3.5 text-sky-600" />
-                  Irrigation Demand
+              <div className="flex justify-between gap-4 py-1.5 border-b border-[#1f1b16]/8">
+                <dt className="text-[#6c7469] flex items-center gap-2">
+                  <Droplets className="w-4 h-4" strokeWidth={1.5} />
+                  Irrigation
                 </dt>
-                <dd className="font-bold text-stone-950 text-right">
+                <dd className="font-mono text-[#1a1d19] text-right">
                   {species.waterNeed}
                 </dd>
               </div>
-              <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
-                <dt className="text-stone-500 flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-emerald-700" />
-                  Growth Velocity
+              <div className="flex justify-between gap-4 py-1.5 border-b border-[#1f1b16]/8">
+                <dt className="text-[#6c7469] flex items-center gap-2">
+                  <Truck className="w-4 h-4" strokeWidth={1.5} />
+                  Growth rate
                 </dt>
-                <dd className="font-bold text-stone-950 text-right">
+                <dd className="font-mono text-[#1a1d19] text-right">
                   {species.growthRate}
                 </dd>
               </div>
               <div className="pt-1">
-                <dt className="text-stone-500 mb-2">
-                  Available Grow-Bag / Root Packaging:
-                </dt>
+                <dt className="text-[#6c7469] mb-2">Available packaging</dt>
                 <dd className="flex flex-wrap gap-1.5">
                   {species.bagSizes.map((b) => (
                     <span
                       key={b}
-                      className="px-2.5 py-1 rounded-lg bg-[#faf9f5] border border-stone-200 text-stone-900 font-semibold"
+                      className="px-2.5 py-1 rounded-md bg-[#f7f4ee] border border-[#1f1b16]/10 text-[#1a1d19] text-[12px]"
                     >
                       {b}
                     </span>
@@ -282,58 +277,61 @@ export default async function PlantDetailPage({
               </div>
             </dl>
 
-            <div className="pt-3 border-t border-stone-100 space-y-1.5 text-xs text-stone-600">
+            <div className="pt-3 border-t border-[#1f1b16]/10 space-y-2 text-[13px] text-[#4c534a]">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                <span>Includes GST Invoice &amp; Phytosanitary Permit</span>
+                <CheckCircle2 className="w-4 h-4 text-[#195e3d]" strokeWidth={1.5} />
+                <span>GST invoice &amp; phytosanitary permit</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                <span>Racked Long-Distance Container Eligible</span>
+                <CheckCircle2 className="w-4 h-4 text-[#195e3d]" strokeWidth={1.5} />
+                <span>Racked long-distance container ready</span>
               </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Related Species */}
       {related.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-extrabold font-display text-stone-950">
-              Related {species.categoryLabel}
-            </h2>
-            <Link
-              href={`/category/${species.category}`}
-              className="text-xs font-bold text-emerald-900 hover:underline inline-flex items-center gap-1"
-            >
-              <span>View Category</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {related.map((item) => (
+        <section className="py-16 bg-[#fdfbf7] border-t border-[#1f1b16]/10">
+          <Container>
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-[24px] font-display font-medium text-[#1a1d19]">
+                Related {species.categoryLabel}
+              </h2>
               <Link
-                key={item.id}
-                href={`/plants/${item.slug}`}
-                className="bg-white rounded-2xl p-5 border border-stone-200 hover:border-emerald-800/40 hover:shadow-md transition-all"
+                href={`/category/${species.category}`}
+                className="text-[13px] font-medium text-[#195e3d] hover:underline inline-flex items-center gap-1.5"
               >
-                <span className="text-[11px] font-mono italic text-emerald-800 block">
-                  {item.botanicalName}
-                </span>
-                <h3 className="text-base font-bold font-display text-stone-950 mt-1">
-                  {item.name}
-                </h3>
-                <p className="text-xs text-stone-600 mt-1.5 line-clamp-2">
-                  {item.tagline}
-                </p>
-                <span className="text-xs font-mono font-bold text-emerald-900 mt-3 block">
-                  ₹{item.wholesalePriceMin}–₹{item.wholesalePriceMax} •{" "}
-                  {item.heightRange}
-                </span>
+                <span>View category</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
-            ))}
-          </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {related.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/plants/${item.slug}`}
+                  className="bg-[#f7f4ee] rounded-2xl p-6 border border-[#1f1b16]/10 hover:border-[#195e3d]/35 transition-colors duration-150 flex flex-col justify-between h-full"
+                >
+                  <div>
+                    <span className="text-[12px] font-mono text-[#6c7469] block">
+                      {item.botanicalName}
+                    </span>
+                    <h3 className="text-[17px] font-display font-medium text-[#1a1d19] mt-1">
+                      {item.name}
+                    </h3>
+                    <p className="text-[13px] text-[#4c534a] mt-1.5 line-clamp-2">
+                      {item.tagline}
+                    </p>
+                  </div>
+                  <span className="text-[13px] font-mono tabular-nums text-[#195e3d] mt-4 pt-3 border-t border-[#1f1b16]/8 block">
+                    ₹{item.wholesalePriceMin}–₹{item.wholesalePriceMax} •{" "}
+                    {item.heightRange}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </Container>
         </section>
       )}
 

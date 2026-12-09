@@ -12,6 +12,7 @@ import {
   buildFaqSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AddSpeciesToQuoteButton } from "@/components/sections/OpenQuoteButton";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
@@ -52,7 +53,7 @@ export default async function CategoryPage({
   const species = getSpeciesByCategory(category.slug);
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "Plant Catalog", path: "/catalog" },
+    { name: "Catalog", path: "/catalog" },
     { name: category.shortTitle, path: `/category/${category.slug}` },
   ];
 
@@ -62,38 +63,41 @@ export default async function CategoryPage({
       <JsonLd data={buildCategoryCollectionSchema(category, species)} />
       <JsonLd data={buildFaqSchema(category.faqs)} />
 
-      {/* Category Hero */}
-      <section className="bg-[#0c1f17] text-white py-12 sm:py-16 border-b border-emerald-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
+        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
             <Breadcrumbs items={breadcrumbs} dark />
-            <span className="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold block">
-              BOTANICAL DIVISION • {species.length} SPECIES INDEXED
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-white leading-tight">
+            <p className="text-[13px] font-medium text-[#d9a02e] tabular-nums">
+              Botanical division • {species.length} species indexed
+            </p>
+            <h1 className="text-[32px] sm:text-[44px] font-display font-medium text-[#f2ede4] leading-[1.1]">
               {category.name}
             </h1>
-            <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#b8b4aa] text-[15px] leading-relaxed">
               {category.description}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-mono">
-              <div className="bg-emerald-950/80 p-3.5 rounded-xl border border-emerald-800/60">
-                <span className="text-emerald-300 block text-[10px] uppercase">
-                  Wholesale Bulk Tier
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-[13px] tabular-nums">
+              <div className="bg-[#162b20] p-4 rounded-xl border border-white/10">
+                <span className="text-[#8b887e] block text-[12px]">
+                  Wholesale bulk tier
                 </span>
-                <strong className="text-white">{category.typicalMoq}</strong>
+                <span className="font-medium text-[#f2ede4] block mt-0.5">
+                  {category.typicalMoq}
+                </span>
               </div>
-              <div className="bg-emerald-950/80 p-3.5 rounded-xl border border-emerald-800/60">
-                <span className="text-amber-300 block text-[10px] uppercase">
-                  Home &amp; Retail Pack
+              <div className="bg-[#162b20] p-4 rounded-xl border border-white/10">
+                <span className="text-[#8b887e] block text-[12px]">
+                  Home &amp; retail pack
                 </span>
-                <strong className="text-white">{category.retailPack}</strong>
+                <span className="font-medium text-[#f2ede4] block mt-0.5">
+                  {category.retailPack}
+                </span>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-emerald-800/60 shadow-2xl">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/12">
               <Image
                 src={category.image}
                 alt={category.imageAlt}
@@ -104,136 +108,144 @@ export default async function CategoryPage({
               />
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* Applications & Soil Info */}
-      <section className="bg-white border-b border-stone-200 py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <h2 className="text-lg font-bold font-display text-stone-950 mb-3">
-              Primary Landscape &amp; Garden Applications
+      <section className="bg-[#fdfbf7] border-b border-[#1f1b16]/10 py-12">
+        <Container className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-3">
+            <h2 className="text-[20px] font-display font-medium text-[#1a1d19]">
+              Primary landscape &amp; garden applications
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-stone-700">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] text-[#1a1d19]">
               {category.popularUses.map((use) => (
                 <li
                   key={use}
-                  className="flex items-start gap-2 bg-[#faf9f5] p-3 rounded-xl border border-stone-200"
+                  className="flex items-start gap-2.5 bg-[#f7f4ee] p-3.5 rounded-xl border border-[#1f1b16]/10"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                  <CheckCircle2
+                    className="w-4 h-4 text-[#195e3d] shrink-0 mt-0.5"
+                    strokeWidth={1.5}
+                  />
                   <span>{use}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-[#faf9f5] p-6 rounded-2xl border border-stone-200 flex flex-col justify-center">
-            <h2 className="text-lg font-bold font-display text-stone-950 mb-2">
-              Climate &amp; Soil Hardiness Profile
+          <div className="bg-[#f7f4ee] p-6 rounded-xl border border-[#1f1b16]/10 flex flex-col justify-center space-y-2">
+            <h2 className="text-[20px] font-display font-medium text-[#1a1d19]">
+              Climate &amp; soil hardiness
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <p className="text-[14px] text-[#4c534a] leading-relaxed">
               {category.soilAndClimate}
             </p>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Species Cards in this Category */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-stone-950 mb-8">
-          Cultivated {category.shortTitle} Varieties
-        </h2>
+      {/* Species Cards */}
+      <section className="py-16 bg-[#f7f4ee]">
+        <Container>
+          <h2 className="text-[28px] font-display font-medium text-[#1a1d19] mb-8">
+            Cultivated {category.shortTitle} varieties
+          </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {species.map((sp) => (
-            <article
-              key={sp.id}
-              className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-5">
-                <Link
-                  href={`/plants/${sp.slug}`}
-                  className="sm:col-span-2 relative min-h-[190px] bg-stone-100 block"
-                >
-                  <Image
-                    src={sp.image}
-                    alt={sp.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 240px"
-                    className="object-cover"
-                  />
-                </Link>
-                <div className="sm:col-span-3 p-5 space-y-3">
-                  <div>
-                    <span className="text-[11px] font-mono italic text-emerald-800 block">
-                      {sp.botanicalName}
-                    </span>
-                    <Link href={`/plants/${sp.slug}`}>
-                      <h3 className="text-xl font-bold font-display text-stone-950 hover:text-emerald-900">
-                        {sp.name}
-                      </h3>
-                    </Link>
-                  </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    {sp.tagline}
-                  </p>
-                  <div className="flex flex-wrap gap-3 text-[11px] font-mono text-stone-600">
-                    <span className="inline-flex items-center gap-1">
-                      <Ruler className="w-3.5 h-3.5 text-emerald-700" />
-                      {sp.heightRange}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Sun className="w-3.5 h-3.5 text-amber-500" />
-                      {sp.sunlight}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Droplets className="w-3.5 h-3.5 text-sky-600" />
-                      {sp.waterNeed}
-                    </span>
-                  </div>
-                  <div className="bg-[#faf9f5] p-2.5 rounded-xl border border-stone-200/80 text-xs font-mono flex justify-between">
-                    <span>
-                      Bulk:{" "}
-                      <strong className="text-emerald-950">
-                        ₹{sp.wholesalePriceMin}–₹{sp.wholesalePriceMax}
-                      </strong>
-                    </span>
-                    <span>MOQ: {sp.moq}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {species.map((sp) => (
+              <article
+                key={sp.id}
+                className="bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 overflow-hidden flex flex-col justify-between h-full"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-5 flex-1">
+                  <Link
+                    href={`/plants/${sp.slug}`}
+                    className="sm:col-span-2 relative min-h-[200px] bg-[#efe9df] block"
+                  >
+                    <Image
+                      src={sp.image}
+                      alt={sp.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 240px"
+                      className="object-cover"
+                    />
+                  </Link>
+                  <div className="sm:col-span-3 p-6 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1.5">
+                      <span className="text-[12px] font-mono text-[#6c7469] block">
+                        {sp.botanicalName}
+                      </span>
+                      <Link href={`/plants/${sp.slug}`}>
+                        <h3 className="text-[19px] font-display font-medium text-[#1a1d19] hover:text-[#195e3d]">
+                          {sp.name}
+                        </h3>
+                      </Link>
+                      <p className="text-[13px] text-[#4c534a] leading-relaxed">
+                        {sp.tagline}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2 pt-2">
+                      <div className="flex flex-wrap gap-4 text-[12px] text-[#6c7469]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Ruler className="w-4 h-4" strokeWidth={1.5} />
+                          {sp.heightRange}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Sun className="w-4 h-4" strokeWidth={1.5} />
+                          {sp.sunlight}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Droplets className="w-4 h-4" strokeWidth={1.5} />
+                          {sp.waterNeed}
+                        </span>
+                      </div>
+                      <div className="bg-[#f7f4ee] px-3 py-2.5 rounded-lg border border-[#1f1b16]/8 text-[13px] font-mono tabular-nums flex justify-between">
+                        <span>
+                          Bulk:{" "}
+                          <strong className="font-medium text-[#1a1d19]">
+                            ₹{sp.wholesalePriceMin}–₹{sp.wholesalePriceMax}
+                          </strong>
+                        </span>
+                        <span className="text-[#4c534a]">MOQ: {sp.moq}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="px-5 py-3.5 bg-stone-50 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  href={`/plants/${sp.slug}`}
-                  className="text-xs font-bold text-emerald-900 hover:underline inline-flex items-center gap-1"
-                >
-                  <span>Full Botanical Spec &amp; Care</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <AddSpeciesToQuoteButton species={sp} />
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="px-6 py-4 bg-[#f7f4ee] border-t border-[#1f1b16]/10 flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href={`/plants/${sp.slug}`}
+                    className="text-[13px] font-medium text-[#195e3d] hover:underline inline-flex items-center gap-1.5"
+                  >
+                    <span>Spec &amp; care sheet</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  </Link>
+                  <AddSpeciesToQuoteButton species={sp} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
       </section>
 
-      {/* Category FAQs */}
       {category.faqs.length > 0 && (
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <h2 className="text-2xl font-extrabold font-display text-stone-950 mb-6 text-center">
-            {category.shortTitle} Procurement &amp; Care FAQs
-          </h2>
-          <FaqAccordion items={category.faqs} />
+        <section className="py-16 bg-[#fdfbf7] border-t border-[#1f1b16]/10">
+          <Container narrow>
+            <h2 className="text-[26px] font-display font-medium text-[#1a1d19] mb-6 text-center">
+              {category.shortTitle} FAQs
+            </h2>
+            <FaqAccordion items={category.faqs} />
+          </Container>
         </section>
       )}
 
-      {/* Cross-link other divisions */}
-      <section className="bg-white border-t border-stone-200 py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-mono uppercase tracking-wider font-bold text-stone-500 mb-4">
-            Explore Other Nursery Divisions
-          </h2>
+      <section className="bg-[#f7f4ee] border-t border-[#1f1b16]/10 py-12">
+        <Container>
+          <p className="text-[13px] font-medium text-[#6c7469] mb-4">
+            Other nursery divisions
+          </p>
           <div className="flex flex-wrap gap-2.5">
             {plantCategories
               .filter((c) => c.slug !== category.slug)
@@ -241,13 +253,13 @@ export default async function CategoryPage({
                 <Link
                   key={c.slug}
                   href={`/category/${c.slug}`}
-                  className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-emerald-50 text-stone-800 hover:text-emerald-950 text-xs font-semibold border border-stone-200"
+                  className="px-3.5 py-2 rounded-lg bg-[#fdfbf7] hover:bg-[#efe9df] text-[#1a1d19] text-[13px] font-medium border border-[#1f1b16]/10 transition-colors duration-150"
                 >
                   {c.shortTitle}
                 </Link>
               ))}
           </div>
-        </div>
+        </Container>
       </section>
 
       <FinalCtaBanner />

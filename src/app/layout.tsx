@@ -32,7 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0c1f17",
+  themeColor: "#102119",
   width: "device-width",
   initialScale: 1,
 };
@@ -52,9 +52,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/`,
   },
   icons: {
-    icon: [
-      { url: siteConfig.images.logo, type: "image/jpeg" },
-    ],
+    icon: [{ url: siteConfig.images.logo, type: "image/jpeg" }],
     apple: [{ url: siteConfig.images.logo, type: "image/jpeg" }],
   },
   openGraph: {
@@ -112,7 +110,7 @@ export default function RootLayout({
       lang="en-IN"
       className={`${fraunces.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#faf9f5] text-stone-900 font-sans">
+      <body className="min-h-full flex flex-col bg-[#f7f4ee] text-[#1a1d19] font-sans">
         <JsonLd data={rootSchema} />
         <QuoteProvider>
           <SiteHeader />

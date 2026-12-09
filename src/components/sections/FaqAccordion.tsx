@@ -19,25 +19,24 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
         return (
           <div
             key={item.id || item.question}
-            className="bg-white rounded-2xl border border-stone-200/90 overflow-hidden transition-all shadow-2xs"
+            className="bg-[#fdfbf7] rounded-xl border border-[#1f1b16]/10 overflow-hidden"
           >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-stone-950 hover:text-emerald-900 transition-colors cursor-pointer"
+              className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-[#1a1d19] hover:text-[#195e3d] transition-colors duration-150 cursor-pointer"
             >
-              <span className="text-sm sm:text-base font-display">
-                {item.question}
-              </span>
+              <span className="text-[15px]">{item.question}</span>
               <ChevronDown
-                className={`w-5 h-5 text-stone-400 shrink-0 transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-emerald-800" : ""
+                className={`w-4 h-4 text-[#6c7469] shrink-0 transition-transform duration-150 ${
+                  isOpen ? "rotate-180 text-[#195e3d]" : ""
                 }`}
+                strokeWidth={1.5}
               />
             </button>
             {isOpen && (
-              <div className="px-6 pb-5 pt-2 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100 bg-[#faf9f5]">
+              <div className="px-6 pb-5 pt-3 text-[14px] text-[#4c534a] leading-relaxed border-t border-[#1f1b16]/8 bg-[#f7f4ee]">
                 {item.answer}
               </div>
             )}

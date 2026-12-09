@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { horticulturalGuides } from "@/data/guides";
 import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 
@@ -24,81 +25,82 @@ export const metadata = createPageMetadata({
 export default function GuidesIndexPage() {
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "Horticultural Guides", path: "/guides" },
+    { name: "Guides", path: "/guides" },
   ];
 
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      <section className="bg-[#0c1f17] text-white py-12 sm:py-16 border-b border-emerald-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
+        <Container className="space-y-4">
           <Breadcrumbs items={breadcrumbs} dark />
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold mb-2">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>AGRONOMY &amp; GARDENING KNOWLEDGE CENTER</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-white max-w-4xl leading-tight">
-            Horticultural Guides &amp; Commercial Spec Manuals
-          </h1>
-          <p className="text-stone-300 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
-            Practical, science-backed guidance for landscape architects,
-            procurement officers, orchard growers, and Indian home gardeners.
+          <p className="text-[13px] font-medium text-[#d9a02e]">
+            Agronomy &amp; care library
           </p>
-        </div>
+          <h1 className="text-[32px] sm:text-[44px] font-display font-medium text-[#f2ede4] max-w-4xl leading-[1.1]">
+            Horticultural guides &amp; specification manuals
+          </h1>
+          <p className="text-[#b8b4aa] text-[15px] max-w-2xl leading-relaxed">
+            Practical, field-tested guidance for landscape architects,
+            procurement officers, orchard owners, and home gardeners.
+          </p>
+        </Container>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {horticulturalGuides.map((guide) => (
-            <article
-              key={guide.slug}
-              className="bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-emerald-800/40 hover:shadow-xl transition-all flex flex-col justify-between group"
-            >
-              <div>
-                <Link
-                  href={`/guides/${guide.slug}`}
-                  className="relative h-48 block bg-stone-100 overflow-hidden"
-                >
-                  <Image
-                    src={guide.image}
-                    alt={guide.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </Link>
-                <div className="p-5 space-y-2.5">
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-emerald-800 font-bold">
-                    <span>{guide.categoryBadge}</span>
-                    <span>{guide.readTime}</span>
-                  </div>
-                  <Link href={`/guides/${guide.slug}`}>
-                    <h2 className="text-xl font-bold font-display text-stone-950 group-hover:text-emerald-900 leading-snug">
-                      {guide.title}
-                    </h2>
+      <section className="py-16 bg-[#f7f4ee]">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {horticulturalGuides.map((guide) => (
+              <article
+                key={guide.slug}
+                className="bg-[#fdfbf7] rounded-2xl overflow-hidden border border-[#1f1b16]/10 hover:border-[#195e3d]/35 transition-colors duration-150 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="relative aspect-[16/10] block bg-[#efe9df]"
+                  >
+                    <Image
+                      src={guide.image}
+                      alt={guide.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
+                    />
                   </Link>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    {guide.subtitle}
-                  </p>
+                  <div className="p-6 space-y-2.5">
+                    <div className="flex items-center justify-between text-[12px] font-mono text-[#6c7469]">
+                      <span>{guide.categoryBadge}</span>
+                      <span>{guide.readTime}</span>
+                    </div>
+                    <Link href={`/guides/${guide.slug}`}>
+                      <h2 className="text-[19px] font-display font-medium text-[#1a1d19] hover:text-[#195e3d] leading-snug">
+                        {guide.title}
+                      </h2>
+                    </Link>
+                    <p className="text-[13px] text-[#4c534a] leading-relaxed">
+                      {guide.subtitle}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="px-5 py-3.5 bg-[#faf9f5] border-t border-stone-100 flex items-center justify-between text-xs">
-                <span className="font-mono text-stone-500">
-                  Updated {guide.updatedDate}
-                </span>
-                <Link
-                  href={`/guides/${guide.slug}`}
-                  className="font-bold text-emerald-950 inline-flex items-center gap-1"
-                >
-                  <span>Read Full Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="px-6 py-4 bg-[#f7f4ee] border-t border-[#1f1b16]/8 flex items-center justify-between text-[12px]">
+                  <span className="font-mono text-[#6c7469]">
+                    {guide.updatedDate}
+                  </span>
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="font-medium text-[#195e3d] inline-flex items-center gap-1.5 text-[13px]"
+                  >
+                    <span>Read guide</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
       </section>
 
       <FinalCtaBanner />

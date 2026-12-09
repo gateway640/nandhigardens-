@@ -203,7 +203,7 @@ export const plantSpeciesList: PlantSpecies[] = [
     truckCapacityPer17ft: 360,
     featured: true,
     inStock: true,
-    image: "/images/nandi-nursery-panoramic-grounds.jpg",
+    image: "/images/tabebuia-neem-avenue-boulevard.jpg",
     imageAlt:
       "Tabebuia rosea Pink Trumpet avenue flowering trees at Nandi Nursery and Gardens",
     metaTitle:
@@ -1070,7 +1070,7 @@ export const plantSpeciesList: PlantSpecies[] = [
     truckCapacityPer17ft: 6500,
     featured: true,
     inStock: true,
-    image: "/images/bamboo-hedges-ground-covers-courtyard.jpg",
+    image: "/images/wedelia-mondo-ground-covers.jpg",
     imageAlt:
       "Wedelia trilobata dense yellow-flowering ground cover carpet along stone walkway",
     metaTitle:
@@ -1115,7 +1115,7 @@ export const plantSpeciesList: PlantSpecies[] = [
     truckCapacityPer17ft: 5500,
     featured: false,
     inStock: true,
-    image: "/images/luxury-garden-design-landscaping.jpg",
+    image: "/images/wedelia-mondo-ground-covers.jpg",
     imageAlt:
       "Ophiopogon japonicus Mondo Grass green shaded border beds at Nandi Nursery",
     metaTitle:

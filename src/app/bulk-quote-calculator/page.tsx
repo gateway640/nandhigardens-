@@ -1,6 +1,7 @@
 import React from "react";
 import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BulkQuoteCalculator } from "@/components/sections/BulkQuoteCalculator";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
@@ -20,32 +21,33 @@ export const metadata = createPageMetadata({
 export default function BulkQuoteCalculatorPage() {
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "Freight & Quote Calculator", path: "/bulk-quote-calculator" },
+    { name: "Freight calculator", path: "/bulk-quote-calculator" },
   ];
 
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      <section className="bg-[#0c1f17] text-white py-12 sm:py-16 border-b border-emerald-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
+        <Container className="space-y-4">
           <Breadcrumbs items={breadcrumbs} dark />
-          <span className="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold block mb-2">
-            VOLUMETRIC LOGISTICS MODELER
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-white max-w-4xl leading-tight">
-            Interactive Bulk Plant &amp; Truckload Cost Estimator
-          </h1>
-          <p className="text-stone-300 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
-            Plan container dimensions, tree counts, turf sq. ft., and highway
-            freight budgets in real time before issuing your project tender or
-            PO.
+          <p className="text-[13px] font-medium text-[#d9a02e]">
+            Volumetric logistics modeler
           </p>
-        </div>
+          <h1 className="text-[32px] sm:text-[44px] font-display font-medium text-[#f2ede4] max-w-4xl leading-[1.1]">
+            Bulk plant &amp; truckload freight estimator
+          </h1>
+          <p className="text-[#b8b4aa] text-[15px] max-w-2xl leading-relaxed">
+            Model multi-tier container dimensions, sapling counts, turf area,
+            and highway freight budgets before issuing project tenders.
+          </p>
+        </Container>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <BulkQuoteCalculator />
+      <section className="py-16 bg-[#f7f4ee]">
+        <Container>
+          <BulkQuoteCalculator />
+        </Container>
       </section>
 
       <FinalCtaBanner />

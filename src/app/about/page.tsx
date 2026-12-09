@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { Award, CheckCircle2, Sprout } from "lucide-react";
+import { CheckCircle2, Sprout } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
   createPageMetadata,
@@ -8,6 +8,7 @@ import {
   buildVideoObjectSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { VideoTourShowcase } from "@/components/sections/VideoTourShowcase";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
@@ -28,7 +29,7 @@ export const metadata = createPageMetadata({
 export default function AboutPage() {
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "About & Nursery Tour", path: "/about" },
+    { name: "About", path: "/about" },
   ];
 
   return (
@@ -36,106 +37,107 @@ export default function AboutPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={buildVideoObjectSchema()} />
 
-      <section className="bg-[#0c1f17] text-white py-12 sm:py-16 border-b border-emerald-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
+        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8 space-y-4">
             <Breadcrumbs items={breadcrumbs} dark />
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
-              <Award className="w-4 h-4" />
-              <span>ESTABLISHED {siteConfig.foundedYear} • HYBRID NURSERY &amp; GARDENS</span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-white leading-tight">
-              Rooted in Botanical Tradition. Built for India&apos;s Landscapes.
+            <p className="text-[13px] font-medium text-[#d9a02e] tabular-nums">
+              Established {siteConfig.foundedYear} • Nursery &amp; gardens
+            </p>
+            <h1 className="text-[32px] sm:text-[44px] font-display font-medium text-[#f2ede4] leading-[1.1]">
+              Rooted in botanical tradition, built for India&apos;s landscapes
             </h1>
-            <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-              {siteConfig.brandName} (frequently searched as{" "}
-              <strong className="text-white">Nandhi Nursery &amp; Gardens</strong>
-              ) unites traditional alluvial agronomy with modern horticultural
-              standards—serving both high-volume NHAI/commercial contractors and
-              passionate homeowners creating lush green sanctuaries.
+            <p className="text-[#b8b4aa] text-[15px] leading-relaxed">
+              {siteConfig.brandName} (also searched as Nandhi Nursery &amp;
+              Gardens) combines open-field alluvial agronomy with structured
+              horticultural grading for highway contractors, landscape
+              architects, and homeowners.
             </p>
           </div>
 
           <div className="lg:col-span-4 flex justify-center">
-            <div className="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-amber-300/60 shadow-2xl bg-white">
+            <div className="relative w-52 h-52 rounded-full overflow-hidden border border-white/15 bg-white">
               <Image
                 src={siteConfig.images.logo}
-                alt="Nandi Nursery and Gardens Official Seal Emblem"
+                alt="Nandi Nursery and Gardens Official Seal"
                 fill
                 priority
-                sizes="256px"
+                sizes="208px"
                 className="object-cover"
               />
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Video Tour & Showcase */}
       <VideoTourShowcase />
 
-      {/* Operational Pillars */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              title: "Mother-Orchard Grafting Authenticity",
-              body: "Every mango, guava, citrus, and coconut sapling is propagated from indexed high-yield mother trees—guaranteeing true fruit sweetness and rapid early bearing.",
-            },
-            {
-              title: "Alluvial Loam Root Integrity",
-              body: "Cultivated in balanced pH 6.5–7.2 alluvial soils rather than loose dust—producing cohesive root balls that arrive moist and establish rapidly.",
-            },
-            {
-              title: "Transparent Wholesale & Retail Care",
-              body: "Whether loading 32-foot multi-axle highway tree containers or curating 15 balcony plants, every buyer receives honest botanical guidance and aftercare.",
-            },
-          ].map((pillar) => (
-            <div
-              key={pillar.title}
-              className="bg-white rounded-2xl p-6 border border-stone-200 shadow-2xs space-y-3"
-            >
-              <Sprout className="w-6 h-6 text-emerald-800" />
-              <h2 className="text-xl font-bold font-display text-stone-950">
-                {pillar.title}
+      <section className="py-16 bg-[#fdfbf7] border-t border-[#1f1b16]/10">
+        <Container className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "Mother-orchard grafting",
+                body: "Every mango, guava, citrus, and coconut sapling comes from indexed high-yield mother blocks for true fruit quality and early fruiting.",
+              },
+              {
+                title: "Alluvial root integrity",
+                body: "Cultivated in balanced pH 6.5–7.2 alluvial loam rather than loose dust—producing cohesive root balls that establish swiftly.",
+              },
+              {
+                title: "Wholesale & retail parity",
+                body: "Whether loading 32-foot highway containers or curating 15 balcony pots, every client receives botanical labeling and clear aftercare.",
+              },
+            ].map((pillar) => (
+              <div
+                key={pillar.title}
+                className="bg-[#f7f4ee] rounded-2xl p-6 border border-[#1f1b16]/10 space-y-3"
+              >
+                <Sprout className="w-5 h-5 text-[#195e3d]" strokeWidth={1.5} />
+                <h2 className="text-[19px] font-display font-medium text-[#1a1d19]">
+                  {pillar.title}
+                </h2>
+                <p className="text-[13px] text-[#4c534a] leading-relaxed">
+                  {pillar.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-[#f7f4ee] rounded-2xl p-6 sm:p-8 border border-[#1f1b16]/10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div className="space-y-4">
+              <h2 className="text-[24px] font-display font-medium text-[#1a1d19]">
+                Operational quality standards
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                {pillar.body}
-              </p>
+              <ul className="space-y-2.5 text-[14px] text-[#4c534a]">
+                {[
+                  "Botanical species tagging and trunk caliper grading before dispatch",
+                  "Organic neem cake, seaweed extract, and hydrogel root conditioning",
+                  "GST invoicing, portal E-Way bills, and phytosanitary permits",
+                  "Dedicated villa lawn, terrace setup, and corporate greenery teams",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      className="w-4 h-4 text-[#195e3d] shrink-0 mt-1"
+                      strokeWidth={1.5}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
-        </div>
 
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div className="space-y-3">
-            <h2 className="text-2xl font-extrabold font-display text-stone-950">
-              Our Operational Quality Standards
-            </h2>
-            <ul className="space-y-2.5 text-sm text-stone-700">
-              {[
-                "100% botanical species tagging and caliper grading before dispatch",
-                "Organic neem cake, seaweed extract & hydrogel root conditioning",
-                "GST tax invoicing, portal E-Way bills & phytosanitary clearance",
-                "Dedicated villa lawn, terrace setup & corporate greenery teams",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-1" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#1f1b16]/10">
+              <Image
+                src="/images/flowering-shrubs-fruit-nursery-shadehouse.jpg"
+                alt="Inside Nandi Nursery flowering shadehouse"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
           </div>
-
-          <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-stone-200">
-            <Image
-              src="/images/flowering-shrubs-fruit-nursery-shadehouse.jpg"
-              alt="Inside Nandi Nursery and Gardens flowering shadehouse"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
+        </Container>
       </section>
 
       <FinalCtaBanner />

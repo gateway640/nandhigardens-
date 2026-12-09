@@ -1,11 +1,12 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { gardenServices } from "@/data/pillars";
 import { plantCategories } from "@/data/categories";
 import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { OpenQuoteButton } from "@/components/sections/OpenQuoteButton";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
@@ -27,42 +28,41 @@ export const metadata = createPageMetadata({
 export default function LandscapingServicesPage() {
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "Garden Design & Landscaping", path: "/landscaping-services" },
+    { name: "Garden design", path: "/landscaping-services" },
   ];
 
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      <section className="bg-[#0c1f17] text-white py-12 sm:py-16 border-b border-emerald-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
+        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
             <Breadcrumbs items={breadcrumbs} dark />
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/90 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider border border-emerald-700/60">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>BESPOKE GARDEN ARCHITECTURE &amp; INSTALLATION</span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-white leading-tight">
-              Turnkey Home Gardens, Villa Lawns &amp; Commercial Landscaping
+            <p className="text-[13px] font-medium text-[#d9a02e]">
+              Garden architecture &amp; execution
+            </p>
+            <h1 className="text-[32px] sm:text-[44px] font-display font-medium text-[#f2ede4] leading-[1.1]">
+              Turnkey home gardens, villa lawns &amp; landscapes
             </h1>
-            <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-              Because we grow our own trees, flowering shrubs, turf carpets, and
-              indoor collections, Nandi Nursery &amp; Gardens designs and builds
-              lasting landscapes without contractor plant-sourcing markups.
+            <p className="text-[#b8b4aa] text-[15px] leading-relaxed">
+              Because we cultivate our own trees, flowering borders, lawn turf,
+              and indoor greenery, Nandi Nursery &amp; Gardens designs and builds
+              complete gardens without intermediary plant markups.
             </p>
             <div className="pt-2">
               <OpenQuoteButton
-                label="Book Site Consultation / Design Quote"
+                label="Book site consultation"
                 presetNote="Garden Design & Turnkey Landscaping Inquiry"
               />
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-emerald-800/60 shadow-2xl">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/12">
               <Image
                 src="/images/luxury-garden-design-landscaping.jpg"
-                alt="Luxury landscaped villa garden and greenhouse by Nandi Nursery and Gardens"
+                alt="Landscaped villa garden and greenhouse by Nandi Nursery and Gardens"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -70,68 +70,72 @@ export default function LandscapingServicesPage() {
               />
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {gardenServices.map((svc) => (
-            <div
-              key={svc.slug}
-              className="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200 shadow-xs flex flex-col justify-between space-y-5"
-            >
-              <div className="space-y-3">
-                <span className="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-950 font-mono text-[10px] font-bold uppercase tracking-wider inline-block">
-                  {svc.timeline}
-                </span>
-                <h2 className="text-xl font-bold font-display text-stone-950">
-                  {svc.title}
-                </h2>
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  {svc.subtitle}
-                </p>
-                <div className="pt-2 border-t border-stone-100">
-                  <span className="text-[10px] font-mono uppercase text-stone-400 font-bold block mb-2">
-                    Ideal For: {svc.idealFor}
-                  </span>
-                  <ul className="space-y-2 text-xs text-stone-700">
-                    {svc.deliverables.map((d) => (
-                      <li key={d} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <OpenQuoteButton
-                label="Inquire This Package"
-                presetNote={`Inquiry for ${svc.title}`}
-                className="w-full py-3 px-4 rounded-xl bg-[#0c1f17] hover:bg-emerald-900 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Plant Palette Cross-Links */}
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200">
-          <h2 className="text-2xl font-extrabold font-display text-stone-950 mb-4">
-            Botanical Collections Integrated in Our Garden Designs
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {plantCategories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                className="p-4 rounded-xl bg-[#faf9f5] hover:bg-emerald-50 border border-stone-200 flex items-center justify-between text-xs font-bold text-stone-900"
+      <section className="py-16 bg-[#f7f4ee]">
+        <Container className="space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {gardenServices.map((svc) => (
+              <div
+                key={svc.slug}
+                className="bg-[#fdfbf7] rounded-2xl p-6 border border-[#1f1b16]/10 flex flex-col justify-between h-full space-y-5"
               >
-                <span>{cat.shortTitle}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-emerald-800" />
-              </Link>
+                <div className="space-y-3">
+                  <span className="text-[12px] font-mono text-[#195e3d] block">
+                    {svc.timeline}
+                  </span>
+                  <h2 className="text-[20px] font-display font-medium text-[#1a1d19]">
+                    {svc.title}
+                  </h2>
+                  <p className="text-[13px] text-[#4c534a] leading-relaxed">
+                    {svc.subtitle}
+                  </p>
+                  <div className="pt-3 border-t border-[#1f1b16]/8 space-y-2">
+                    <span className="text-[12px] text-[#6c7469] block">
+                      Ideal for: {svc.idealFor}
+                    </span>
+                    <ul className="space-y-2 text-[13px] text-[#1a1d19]">
+                      {svc.deliverables.map((d) => (
+                        <li key={d} className="flex items-start gap-2.5">
+                          <CheckCircle2
+                            className="w-4 h-4 text-[#195e3d] shrink-0 mt-0.5"
+                            strokeWidth={1.5}
+                          />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <OpenQuoteButton
+                  label="Inquire this package"
+                  presetNote={`Inquiry for ${svc.title}`}
+                  className="w-full h-10 px-4 rounded-lg bg-[#102119] hover:bg-[#195e3d] text-[#f2ede4] font-medium text-[13px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150"
+                />
+              </div>
             ))}
           </div>
-        </div>
+
+          <div className="bg-[#fdfbf7] rounded-2xl p-6 sm:p-8 border border-[#1f1b16]/10">
+            <h2 className="text-[22px] font-display font-medium text-[#1a1d19] mb-5">
+              Botanical lines used in our designs
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {plantCategories.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className="px-4 py-3 rounded-lg bg-[#f7f4ee] hover:bg-[#efe9df] border border-[#1f1b16]/10 flex items-center justify-between text-[13px] font-medium text-[#1a1d19] transition-colors duration-150"
+                >
+                  <span>{cat.shortTitle}</span>
+                  <ArrowRight className="w-4 h-4 text-[#195e3d]" strokeWidth={1.5} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Container>
       </section>
 
       <FinalCtaBanner />

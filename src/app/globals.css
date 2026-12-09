@@ -7,19 +7,55 @@
   --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 }
 
+:root {
+  --bg-page: #f7f4ee;
+  --bg-card: #fdfbf7;
+  --bg-raised: #efe9df;
+  --border-hairline: rgba(31, 27, 22, 0.1);
+  --text-primary: #1a1d19;
+  --text-secondary: #4c534a;
+  --text-muted: #6c7469;
+
+  --canopy-deep: #0c1812;
+  --canopy-bg: #102119;
+  --canopy-card: #162b20;
+  --canopy-raised: #1e372a;
+  --canopy-border: rgba(242, 237, 228, 0.12);
+
+  --accent-gold: #d9a02e;
+  --accent-gold-hover: #e5ae3e;
+  --accent-emerald: #195e3d;
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
-    background-color: #faf9f5;
-    color: #1c1917;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     font-family: var(--font-sans);
+    line-height: 1.6;
     overflow-x: hidden;
   }
 
-  h1, h2, .font-display {
+  h1,
+  h2,
+  .font-display {
     font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
+
+  a,
+  button {
+    transition-timing-function: var(--ease-unslop);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

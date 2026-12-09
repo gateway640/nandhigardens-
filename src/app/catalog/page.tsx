@@ -1,16 +1,17 @@
 import React from "react";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { plantSpeciesList } from "@/data/species";
 import { plantCategories } from "@/data/categories";
 import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SpeciesExplorer } from "@/components/sections/SpeciesExplorer";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
-import Link from "next/link";
 
 export const metadata = createPageMetadata({
-  title: "Wholesale & Home Garden Plant Catalog | 24+ Botanical Varieties",
+  title: "Wholesale & Home Garden Plant Catalog | Botanical Varieties",
   description:
     "Browse the complete plant species catalog at Nandi Nursery & Gardens: avenue shade trees, exotic palms, grafted fruit saplings, flowering shrubs, fresh lawn grass rolls & indoor air-purifying flora.",
   path: "/catalog",
@@ -32,41 +33,41 @@ export default async function CatalogPage({
 
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "Plant Catalog", path: "/catalog" },
+    { name: "Catalog", path: "/catalog" },
   ];
 
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      <section className="bg-[#0c1f17] text-white py-12 sm:py-16 border-b border-emerald-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
+        <Container className="space-y-4">
           <Breadcrumbs items={breadcrumbs} dark />
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold block mb-2">
-            {siteConfig.brandName} • FIELD SPECIES REGISTER
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-white leading-tight max-w-4xl">
-            Complete Commercial &amp; Garden Plant Catalog
+          <p className="text-[13px] font-medium text-[#d9a02e]">
+            {siteConfig.brandName} field register
+          </p>
+          <h1 className="text-[32px] sm:text-[44px] font-display font-medium text-[#f2ede4] leading-[1.1] max-w-4xl">
+            Complete commercial &amp; home garden catalog
           </h1>
-          <p className="text-stone-300 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
-            Explore verified heights, bag dimensions, direct farm-gate wholesale
-            pricing, retail garden availability, and 17-foot container payloads
-            across {plantCategories.length} specialized divisions and{" "}
-            {plantSpeciesList.length}+ indexed botanical species.
+          <p className="text-[#b8b4aa] text-[15px] max-w-2xl leading-relaxed">
+            Inspect verified heights, bag dimensions, direct farm-gate wholesale
+            rates, retail availability, and 17-foot container payloads across{" "}
+            {plantCategories.length} divisions and {plantSpeciesList.length}+
+            indexed species.
           </p>
 
-          <div className="flex flex-wrap gap-2 mt-6">
+          <div className="flex flex-wrap gap-2 pt-2">
             {plantCategories.map((c) => (
               <Link
                 key={c.slug}
                 href={`/category/${c.slug}`}
-                className="px-3 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-800/70 text-xs text-emerald-200 font-medium transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#162b20] hover:bg-[#1e372a] border border-white/10 text-[13px] text-[#f2ede4] transition-colors duration-150"
               >
                 {c.shortTitle}
               </Link>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
       <SpeciesExplorer

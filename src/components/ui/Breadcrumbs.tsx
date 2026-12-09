@@ -16,7 +16,7 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-4">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+      <ol className="flex flex-wrap items-center gap-1.5 text-[12px]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
@@ -24,15 +24,16 @@ export function Breadcrumbs({
               {idx > 0 && (
                 <ChevronRight
                   className={`w-3.5 h-3.5 ${
-                    dark ? "text-emerald-700" : "text-stone-400"
+                    dark ? "text-[#8b887e]" : "text-[#6c7469]"
                   }`}
+                  strokeWidth={1.5}
                 />
               )}
               {isLast ? (
                 <span
                   aria-current="page"
-                  className={`font-semibold ${
-                    dark ? "text-amber-300" : "text-emerald-900"
+                  className={`font-medium ${
+                    dark ? "text-[#d9a02e]" : "text-[#195e3d]"
                   }`}
                 >
                   {item.name}
@@ -42,8 +43,8 @@ export function Breadcrumbs({
                   href={item.path}
                   className={`hover:underline ${
                     dark
-                      ? "text-stone-300 hover:text-white"
-                      : "text-stone-500 hover:text-stone-900"
+                      ? "text-[#b8b4aa] hover:text-[#f2ede4]"
+                      : "text-[#6c7469] hover:text-[#1a1d19]"
                   }`}
                 >
                   {item.name}

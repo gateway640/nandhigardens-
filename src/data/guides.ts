@@ -114,7 +114,7 @@ export const horticulturalGuides: HorticulturalGuide[] = [
     updatedDate: "2026-12-01",
     authorName: "Nandi Garden Design Studio",
     authorRole: "Lead Landscape Architect",
-    image: "/images/flowering-shrubs-fruit-nursery-shadehouse.jpg",
+    image: "/images/rooftop-terrace-garden-sanctuary.jpg",
     imageAlt:
       "Vibrant blooming Bougainvillea, Hibiscus, and Ixora plants for home gardens",
     metaTitle:

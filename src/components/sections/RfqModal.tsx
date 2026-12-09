@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Trash2,
   Send,
-  Sprout,
   Mail,
 } from "lucide-react";
 import { useQuote } from "@/context/QuoteContext";
@@ -41,11 +40,11 @@ export function RfqModal() {
 
   const buildSummaryText = () => {
     const lines = [
-      `*NANDI NURSERY & GARDENS — PLANT QUOTATION REQUEST*`,
-      `Buyer Profile: ${buyerType.toUpperCase()}`,
-      name ? `Contact Name: ${name}` : "",
+      `Nandi Nursery & Gardens — Quotation Request`,
+      `Buyer Profile: ${buyerType}`,
+      name ? `Name: ${name}` : "",
       phone ? `Phone: ${phone}` : "",
-      city ? `Delivery City/Site: ${city}` : "",
+      city ? `Delivery City: ${city}` : "",
       items.length > 0 ? `\nSelected Species (${items.length}):` : "",
       ...items.map(
         (i, idx) =>
@@ -70,33 +69,31 @@ export function RfqModal() {
 
   return (
     <>
-      {/* Live Add-to-Quote Toast */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#0c1f17] text-white px-5 py-3.5 rounded-xl shadow-2xl border border-emerald-700/80 flex items-center gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-          <span className="text-xs sm:text-sm font-semibold">{toastMessage}</span>
+        <div className="fixed bottom-6 right-6 z-50 bg-[#102119] text-[#f2ede4] px-4 py-3 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] border border-white/15 flex items-center gap-2.5">
+          <CheckCircle2 className="w-4 h-4 text-[#d9a02e] shrink-0" strokeWidth={1.5} />
+          <span className="text-[13px] font-medium">{toastMessage}</span>
         </div>
       )}
 
-      {/* Modal Overlay */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0c1812]/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="rfq-modal-title"
         >
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200">
-            <div className="bg-[#0c1f17] text-white px-6 py-5 flex items-center justify-between sticky top-0 z-10">
+          <div className="bg-[#fdfbf7] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_16px_40px_rgba(0,0,0,0.2)] border border-[#1f1b16]/12">
+            <div className="bg-[#102119] text-[#f2ede4] px-6 py-5 flex items-center justify-between sticky top-0 z-10 border-b border-white/10">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">
-                  WHOLESALE BOQ &amp; GARDEN CONSULTATION
+                <span className="text-[12px] text-[#d9a02e] block">
+                  Wholesale BOQ &amp; garden consultation
                 </span>
                 <h2
                   id="rfq-modal-title"
-                  className="text-xl font-bold font-display text-white"
+                  className="text-[20px] font-display font-medium text-[#f2ede4]"
                 >
-                  Request Plant Quotation (RFQ)
+                  Request quotation
                 </h2>
               </div>
               <button
@@ -105,68 +102,70 @@ export function RfqModal() {
                   setSubmitted(false);
                   closeModal();
                 }}
-                aria-label="Close Quotation Modal"
-                className="p-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 text-stone-200"
+                aria-label="Close modal"
+                className="h-9 w-9 inline-flex items-center justify-center rounded-lg bg-[#162b20] hover:bg-[#1e372a] text-[#f2ede4] cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
             <div className="p-6 space-y-6">
               {submitted ? (
-                <div className="py-8 text-center space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-800" />
+                <div className="py-6 text-center space-y-4">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-[#efe9df] flex items-center justify-center">
+                    <CheckCircle2
+                      className="w-6 h-6 text-[#195e3d]"
+                      strokeWidth={1.5}
+                    />
                   </div>
-                  <h3 className="text-2xl font-bold font-display text-stone-950">
-                    Requisition Prepared Successfully
+                  <h3 className="text-[22px] font-display font-medium text-[#1a1d19]">
+                    Requisition prepared
                   </h3>
-                  <p className="text-sm text-stone-600 max-w-md mx-auto">
-                    Send your formatted plant schedule directly to our agronomy
-                    team on WhatsApp or Email for instant farm-gate pricing and
-                    live yard photos.
+                  <p className="text-[14px] text-[#4c534a] max-w-md mx-auto">
+                    Send your compiled plant schedule directly to our sourcing
+                    desk on WhatsApp or Email for farm-gate pricing and live
+                    yard photographs.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3 pt-2">
                     <a
                       href={buildWhatsAppUrl(buildSummaryText())}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-2"
+                      className="h-10 px-5 rounded-lg bg-[#195e3d] hover:bg-[#102119] text-[#f2ede4] font-medium text-[13px] inline-flex items-center gap-2"
                     >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Transmit on WhatsApp Now</span>
+                      <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                      <span>Send via WhatsApp</span>
                     </a>
                     <a
                       href={`mailto:${siteConfig.contact.rfqEmail}?subject=${encodeURIComponent(
                         "Plant Requisition / Quote Request - Nandi Nursery"
                       )}&body=${encodeURIComponent(buildSummaryText())}`}
-                      className="px-5 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs flex items-center gap-2"
+                      className="h-10 px-5 rounded-lg bg-[#102119] hover:bg-[#162b20] text-[#f2ede4] font-medium text-[13px] inline-flex items-center gap-2"
                     >
-                      <Mail className="w-4 h-4" />
-                      <span>Open in Email App</span>
+                      <Mail className="w-4 h-4" strokeWidth={1.5} />
+                      <span>Open in email</span>
                     </a>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="text-xs text-stone-500 underline pt-2"
+                    className="text-[13px] text-[#6c7469] underline pt-2 cursor-pointer"
                   >
-                    Edit requisition details
+                    Edit requisition
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Quote Basket Summary */}
                   {items.length > 0 && (
-                    <div className="bg-[#faf9f5] rounded-2xl p-4 border border-stone-200 space-y-3">
+                    <div className="bg-[#f7f4ee] rounded-xl p-4 border border-[#1f1b16]/10 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono uppercase tracking-wider font-bold text-emerald-900">
-                          Selected Species Basket ({items.length})
+                        <span className="text-[13px] font-medium text-[#1a1d19] tabular-nums">
+                          Selected species ({items.length})
                         </span>
                         <button
                           type="button"
                           onClick={clearQuote}
-                          className="text-[11px] text-stone-500 hover:text-red-600 underline"
+                          className="text-[12px] text-[#6c7469] hover:text-[#1a1d19] underline cursor-pointer"
                         >
                           Clear all
                         </button>
@@ -175,14 +174,14 @@ export function RfqModal() {
                         {items.map((item) => (
                           <div
                             key={`${item.speciesId}-${item.bagSize}`}
-                            className="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-stone-200 text-xs"
+                            className="flex items-center justify-between gap-3 bg-[#fdfbf7] p-2.5 rounded-lg border border-[#1f1b16]/10 text-[13px]"
                           >
                             <div className="min-w-0 flex-1">
-                              <div className="font-bold text-stone-900 truncate">
+                              <div className="font-medium text-[#1a1d19] truncate">
                                 {item.name}
                               </div>
-                              <div className="text-[10px] font-mono text-stone-500">
-                                {item.bagSize} • From ₹{item.unitPriceMin}/unit
+                              <div className="text-[12px] font-mono text-[#6c7469] tabular-nums">
+                                {item.bagSize} • ₹{item.unitPriceMin}/unit
                               </div>
                             </div>
                             <input
@@ -197,7 +196,7 @@ export function RfqModal() {
                                 )
                               }
                               aria-label={`Quantity for ${item.name}`}
-                              className="w-20 px-2 py-1 rounded-lg border border-stone-300 font-mono text-right text-xs"
+                              className="w-20 h-8 px-2 rounded-md border border-[#1f1b16]/15 font-mono text-right text-[13px] bg-[#f7f4ee] tabular-nums"
                             />
                             <button
                               type="button"
@@ -205,35 +204,34 @@ export function RfqModal() {
                                 removeItem(item.speciesId, item.bagSize)
                               }
                               aria-label={`Remove ${item.name}`}
-                              className="p-1 text-stone-400 hover:text-red-600"
+                              className="p-1.5 text-[#6c7469] hover:text-[#dc2626] cursor-pointer"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                             </button>
                           </div>
                         ))}
                       </div>
-                      <div className="flex justify-between items-center pt-2 border-t border-stone-200 text-xs font-mono">
-                        <span className="text-stone-600">
-                          Estimated Plant Baseline:
+                      <div className="flex justify-between items-center pt-2 border-t border-[#1f1b16]/10 text-[13px] tabular-nums">
+                        <span className="text-[#4c534a]">
+                          Estimated baseline
                         </span>
-                        <span className="font-bold text-emerald-950 text-sm">
+                        <span className="font-mono font-medium text-[#102119]">
                           ₹{estimatedSubtotal.toLocaleString("en-IN")}
                         </span>
                       </div>
                     </div>
                   )}
 
-                  {/* Buyer Profile Selector */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-800 mb-2 font-mono">
-                      I am inquiring as a:
+                    <label className="block text-[13px] font-medium text-[#1a1d19] mb-2">
+                      Buyer profile
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[13px]">
                       {[
                         { id: "commercial", label: "Landscape / Infra" },
-                        { id: "home-garden", label: "Home / Villa Garden" },
-                        { id: "orchard", label: "Farm / Orchard" },
-                        { id: "reseller", label: "Nursery Reseller" },
+                        { id: "home-garden", label: "Home / Villa" },
+                        { id: "orchard", label: "Orchard / Farm" },
+                        { id: "reseller", label: "Reseller" },
                       ].map((opt) => (
                         <button
                           key={opt.id}
@@ -247,10 +245,10 @@ export function RfqModal() {
                                 | "reseller"
                             )
                           }
-                          className={`p-2.5 rounded-xl border font-semibold text-center transition-all ${
+                          className={`h-10 px-3 rounded-lg border font-medium text-center transition-colors duration-150 cursor-pointer ${
                             buyerType === opt.id
-                              ? "bg-[#0c1f17] text-white border-emerald-900"
-                              : "bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-300"
+                              ? "bg-[#102119] text-[#f2ede4] border-[#102119]"
+                              : "bg-[#f7f4ee] text-[#4c534a] border-[#1f1b16]/12 hover:text-[#1a1d19]"
                           }`}
                         >
                           {opt.label}
@@ -259,65 +257,63 @@ export function RfqModal() {
                     </div>
                   </div>
 
-                  {/* Contact Details */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Your Name *
+                      <label className="block text-[13px] font-medium text-[#1a1d19] mb-1">
+                        Name
                       </label>
                       <input
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Full name / Company"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+                        placeholder="Full name or firm"
+                        className="w-full h-10 px-3 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Phone / WhatsApp *
+                      <label className="block text-[13px] font-medium text-[#1a1d19] mb-1">
+                        Phone / WhatsApp
                       </label>
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98..."
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+                        placeholder="+91"
+                        className="w-full h-10 px-3 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Delivery City / Site *
+                      <label className="block text-[13px] font-medium text-[#1a1d19] mb-1">
+                        Delivery city
                       </label>
                       <input
                         type="text"
                         required
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="e.g., Bengaluru / Chennai"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+                        placeholder="City and state"
+                        className="w-full h-10 px-3 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Plant Schedule, Quantities or Garden Design Brief
+                    <label className="block text-[13px] font-medium text-[#1a1d19] mb-1">
+                      Plant schedule or garden details
                     </label>
                     <textarea
                       rows={3}
                       value={notes || presetNote}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="List plant names, target height, lawn sq. ft., or residential garden dimensions..."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+                      placeholder="Species, target height, lawn area, or garden scope"
+                      className="w-full p-3 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100">
-                    <span className="text-[11px] text-stone-500 flex items-center gap-1.5">
-                      <Sprout className="w-3.5 h-3.5 text-emerald-700" />
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#1f1b16]/10">
+                    <span className="text-[12px] text-[#6c7469]">
                       Response within 2–4 working hours
                     </span>
                     <div className="flex items-center gap-2.5">
@@ -325,17 +321,17 @@ export function RfqModal() {
                         href={buildWhatsAppUrl(buildSummaryText())}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5"
+                        className="h-10 px-4 rounded-lg bg-[#195e3d] hover:bg-[#102119] text-[#f2ede4] font-medium text-[13px] inline-flex items-center gap-1.5"
                       >
-                        <MessageCircle className="w-4 h-4" />
-                        <span>Direct WhatsApp</span>
+                        <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                        <span>WhatsApp</span>
                       </a>
                       <button
                         type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer"
+                        className="h-10 px-5 rounded-lg bg-[#d9a02e] hover:bg-[#e5ae3e] text-[#102119] font-semibold text-[13px] inline-flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Send className="w-3.5 h-3.5" />
-                        <span>Prepare Quote</span>
+                        <Send className="w-4 h-4" strokeWidth={1.5} />
+                        <span>Prepare quote</span>
                       </button>
                     </div>
                   </div>

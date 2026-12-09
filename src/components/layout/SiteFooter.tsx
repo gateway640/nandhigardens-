@@ -6,83 +6,83 @@ import { siteConfig, buildWhatsAppUrl } from "@/config/site";
 import { plantCategories } from "@/data/categories";
 import { cityCorridors } from "@/data/cities";
 import { pillarPages } from "@/data/pillars";
+import { Container } from "@/components/ui/Container";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#091812] text-stone-300 border-t border-emerald-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <footer className="bg-[#0c1812] text-[#b8b4aa] border-t border-white/10">
+      <Container className="py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand Summary Column */}
+          {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="flex items-center gap-3.5 group">
-              <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-emerald-700/70 bg-white shrink-0">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-white/15 bg-white shrink-0">
                 <Image
                   src={siteConfig.images.logo}
-                  alt="Nandi Nursery and Gardens Seal Logo"
+                  alt="Nandi Nursery and Gardens Seal"
                   fill
-                  sizes="56px"
+                  sizes="48px"
                   className="object-cover"
                 />
               </div>
               <div>
-                <span className="block font-display text-lg font-extrabold text-white tracking-tight">
+                <span className="block font-display text-[17px] font-medium text-[#f2ede4]">
                   Nandi Nursery &amp; Gardens
                 </span>
-                <span className="block text-[11px] font-mono text-emerald-400 uppercase tracking-wider">
+                <span className="block text-[12px] text-[#8b887e]">
                   Nandhi Nursery • Est. {siteConfig.foundedYear}
                 </span>
               </div>
             </Link>
 
-            <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
-              India&apos;s trusted direct-grower wholesale nursery and curated
-              garden center. Supplying avenue trees, architectural palms,
-              grafted fruit saplings, flowering shrubs, fresh turf carpets,
-              indoor biophilic plants &amp; turnkey villa garden landscaping
-              nationwide.
+            <p className="text-[13px] text-[#b8b4aa] leading-relaxed max-w-sm">
+              Direct-grower wholesale plant nursery and curated garden center
+              supplying avenue trees, architectural palms, grafted fruits,
+              flowering shrubs, lawn turf carpets, and turnkey landscapes across
+              India.
             </p>
 
-            <div className="space-y-2 text-xs font-mono">
+            <div className="space-y-2.5 text-[13px] tabular-nums">
               <a
                 href={`tel:${siteConfig.contact.phoneHref}`}
-                className="flex items-center gap-2 text-emerald-300 hover:text-white transition-colors"
+                className="flex items-center gap-2.5 text-[#f2ede4] hover:text-[#d9a02e] transition-colors duration-150"
               >
-                <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <Phone className="w-4 h-4 text-[#8b887e] shrink-0" strokeWidth={1.5} />
                 <span>{siteConfig.contact.phoneDisplay}</span>
               </a>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="flex items-center gap-2 text-stone-300 hover:text-white transition-colors"
+                className="flex items-center gap-2.5 hover:text-[#f2ede4] transition-colors duration-150"
               >
-                <Mail className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <Mail className="w-4 h-4 text-[#8b887e] shrink-0" strokeWidth={1.5} />
                 <span>{siteConfig.contact.email}</span>
               </a>
-              <div className="flex items-start gap-2 text-stone-400">
-                <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 text-[#8b887e]">
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
                 <span>
                   {siteConfig.location.streetAddress},{" "}
                   {siteConfig.location.locality}, {siteConfig.location.region} –{" "}
                   {siteConfig.location.postalCode}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-stone-400">
-                <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2.5 text-[#8b887e]">
+                <Clock className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                 <span>{siteConfig.contact.operatingHours}</span>
               </div>
             </div>
           </div>
 
-          {/* Column 2: Procurement & Garden Pillars */}
+          {/* Column 2 */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-white text-xs font-bold tracking-widest uppercase border-b border-stone-800 pb-2 font-mono">
-              Nursery &amp; Garden Hubs
+            <h3 className="text-[#f2ede4] text-[13px] font-medium border-b border-white/10 pb-2">
+              Procurement &amp; garden hubs
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-[13px]">
               {pillarPages.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/${p.slug}`}
-                    className="text-stone-400 hover:text-emerald-300 transition-colors block"
+                    className="hover:text-[#f2ede4] transition-colors duration-150 block"
                   >
                     {p.h1} {p.h1Accent}
                   </Link>
@@ -91,127 +91,125 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/landscaping-services"
-                  className="text-stone-400 hover:text-emerald-300 transition-colors block"
+                  className="hover:text-[#f2ede4] transition-colors duration-150 block"
                 >
-                  Villa &amp; Terrace Garden Design
+                  Villa &amp; terrace garden design
                 </Link>
               </li>
               <li>
                 <Link
                   href="/wholesale-price-list"
-                  className="text-stone-400 hover:text-emerald-300 transition-colors block"
+                  className="hover:text-[#f2ede4] transition-colors duration-150 block"
                 >
-                  Wholesale &amp; Retail Price List
+                  Wholesale &amp; retail rate card
                 </Link>
               </li>
               <li>
                 <Link
                   href="/bulk-quote-calculator"
-                  className="text-stone-400 hover:text-emerald-300 transition-colors block"
+                  className="hover:text-[#f2ede4] transition-colors duration-150 block"
                 >
-                  Freight &amp; Truckload Calculator
+                  Freight &amp; truckload calculator
                 </Link>
               </li>
               <li>
                 <Link
                   href="/guides"
-                  className="text-stone-400 hover:text-emerald-300 transition-colors block"
+                  className="hover:text-[#f2ede4] transition-colors duration-150 block"
                 >
-                  Horticultural &amp; Care Guides
+                  Horticultural &amp; care guides
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: 8 Botanical Production Divisions */}
+          {/* Column 3 */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-white text-xs font-bold tracking-widest uppercase border-b border-stone-800 pb-2 font-mono">
-              Botanical Divisions
+            <h3 className="text-[#f2ede4] text-[13px] font-medium border-b border-white/10 pb-2">
+              Botanical divisions
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-[13px]">
               {plantCategories.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     href={`/category/${cat.slug}`}
-                    className="text-stone-400 hover:text-emerald-300 transition-colors block"
+                    className="hover:text-[#f2ede4] transition-colors duration-150 block"
                   >
                     {cat.shortTitle}
                   </Link>
                 </li>
               ))}
-              <li>
+              <li className="pt-1">
                 <Link
                   href="/catalog"
-                  className="text-amber-300 hover:text-amber-200 font-semibold transition-colors block pt-1"
+                  className="text-[#d9a02e] hover:text-[#e5ae3e] font-medium transition-colors duration-150 block"
                 >
-                  Browse Full 24+ Species Index →
+                  View complete species catalog
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Regional Delivery Corridors */}
+          {/* Column 4 */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-white text-xs font-bold tracking-widest uppercase border-b border-stone-800 pb-2 font-mono">
-              Supply Corridors
+            <h3 className="text-[#f2ede4] text-[13px] font-medium border-b border-white/10 pb-2">
+              Supply corridors
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-[13px]">
               {cityCorridors.slice(0, 8).map((city) => (
                 <li key={city.slug}>
                   <Link
                     href={`/city/${city.slug}`}
-                    className="text-stone-400 hover:text-emerald-300 transition-colors block"
+                    className="hover:text-[#f2ede4] transition-colors duration-150 block"
                   >
-                    {city.cityName} Delivery
+                    {city.cityName}
                   </Link>
                 </li>
               ))}
-              <li>
+              <li className="pt-1">
                 <Link
                   href="/sitemap"
-                  className="text-stone-300 hover:text-white font-semibold transition-colors block pt-1"
+                  className="text-[#f2ede4] hover:underline font-medium transition-colors duration-150 block"
                 >
-                  Complete HTML Sitemap →
+                  HTML index
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Compliance & Copyright Strip */}
-        <div className="mt-12 pt-6 border-t border-stone-800/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-stone-400">
-          <div className="flex flex-wrap items-center gap-4 font-mono">
-            <span className="flex items-center gap-1.5 text-stone-300">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              GST Invoiced &amp; Phytosanitary Certified
+        {/* Bottom Metadata Row */}
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[12px] text-[#8b887e]">
+          <div className="flex flex-wrap items-center gap-5">
+            <span className="inline-flex items-center gap-2 text-[#b8b4aa]">
+              <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
+              GST invoiced &amp; phytosanitary certified
             </span>
-            <span className="flex items-center gap-1.5 text-stone-300">
-              <Truck className="w-3.5 h-3.5 text-emerald-400" />
-              Pan-India Racked Containers &amp; Local Delivery
+            <span className="inline-flex items-center gap-2 text-[#b8b4aa]">
+              <Truck className="w-4 h-4" strokeWidth={1.5} />
+              Multi-tier container fleet across 28 states
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-5">
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-300 hover:text-amber-200 font-semibold"
+              className="text-[#d9a02e] hover:underline font-medium"
             >
-              WhatsApp Sourcing Desk
+              WhatsApp desk
             </a>
-            <Link href="/sitemap.xml" className="hover:text-white">
-              XML Sitemap
+            <Link href="/sitemap.xml" className="hover:text-[#f2ede4]">
+              XML sitemap
             </Link>
-            <Link href="/llms.txt" className="hover:text-white">
-              AI Index (llms.txt)
+            <Link href="/llms.txt" className="hover:text-[#f2ede4]">
+              llms.txt
             </Link>
-            <span>
-              © {new Date().getFullYear()} {siteConfig.brandName}.
-            </span>
+            <span>© {new Date().getFullYear()} {siteConfig.brandName}</span>
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

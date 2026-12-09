@@ -52,7 +52,7 @@ export const plantCategories: PlantCategory[] = [
     ],
     soilAndClimate:
       "Sun-hardened in open-field tropical conditions (4°C to 46°C tolerant); prefers well-drained sandy loam or alluvial soil.",
-    image: "/images/avenue-shade-trees-palms-wholesale.jpg",
+    image: "/images/tabebuia-neem-avenue-boulevard.jpg",
     imageAlt:
       "Root-trained avenue shade trees and tall nursery saplings arranged for bulk dispatch at Nandi Nursery and Gardens",
     faqs: [
@@ -99,7 +99,7 @@ export const plantCategories: PlantCategory[] = [
     ],
     soilAndClimate:
       "Acclimatized for humid coastal and dry inland Indian climates; thrives in porous sandy loam with organic compost.",
-    image: "/images/luxury-garden-design-landscaping.jpg",
+    image: "/images/avenue-shade-trees-palms-wholesale.jpg",
     imageAlt:
       "Architectural tropical palms and manicured landscape garden specimens at Nandi Nursery and Gardens",
     faqs: [
@@ -354,9 +354,9 @@ export const plantCategories: PlantCategory[] = [
     ],
     soilAndClimate:
       "Adapts to both scorching slopes (Wedelia, Portulaca) and deep tree-canopy shade (Mondo Grass, Rhoeo).",
-    image: "/images/bamboo-hedges-ground-covers-courtyard.jpg",
+    image: "/images/wedelia-mondo-ground-covers.jpg",
     imageAlt:
-      "Lush yellow flowering Wedelia ground covers bordering stone walkways and hedges",
+      "Lush yellow flowering Wedelia and dark green Mondo grass around stepping stones",
     faqs: [
       {
         question:

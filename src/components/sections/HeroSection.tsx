@@ -3,222 +3,168 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  FileSpreadsheet,
-  MessageCircle,
-  Phone,
-  CheckCircle2,
-  Sprout,
-  Layers,
-  ArrowRight,
-} from "lucide-react";
-import { siteConfig, buildWhatsAppUrl } from "@/config/site";
-import { sectorMatrixData } from "@/data/pillars";
+import { ArrowRight } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { useQuote } from "@/context/QuoteContext";
+import { Container } from "@/components/ui/Container";
 
-type SectorKey = keyof typeof sectorMatrixData;
+const visualShowcase = [
+  {
+    id: "trees",
+    label: "Avenue & Shade Trees",
+    spec: "6ft – 16ft • Bulk & Estate",
+    image: "/images/tabebuia-neem-avenue-boulevard.jpg",
+    href: "/category/avenue-shade-trees",
+  },
+  {
+    id: "palms",
+    label: "Palms & Villa Lawns",
+    spec: "6ft – 22ft • Korean Turf",
+    image: "/images/luxury-garden-design-landscaping.jpg",
+    href: "/category/tropical-palms",
+  },
+  {
+    id: "terrace",
+    label: "Terrace & Fruit Gardens",
+    spec: "12-Month Grafts • Flowers",
+    image: "/images/rooftop-terrace-garden-sanctuary.jpg",
+    href: "/category/grafted-fruit-plants",
+  },
+  {
+    id: "indoor",
+    label: "Indoor Biophilic",
+    spec: "75% Shade Acclimatized",
+    image: "/images/indoor-biophilic-foliage-greenhouse.jpg",
+    href: "/category/indoor-office-foliage",
+  },
+];
 
 export function HeroSection() {
   const { openModal } = useQuote();
-  const [sector, setSector] = useState<SectorKey>("nhai");
-  const active = sectorMatrixData[sector];
+  const [activeId, setActiveId] = useState("trees");
+  const current =
+    visualShowcase.find((v) => v.id === activeId) || visualShowcase[0];
 
   return (
-    <section className="relative bg-[#0c1f17] text-stone-100 overflow-hidden border-b border-emerald-950">
-      {/* Background Panoramic Image + Radial Gradient Overlay */}
+    <section className="relative bg-[#102119] text-[#f2ede4] overflow-hidden border-b border-white/10">
+      {/* Crisp Botanical Background */}
       <div className="absolute inset-0 pointer-events-none">
         <Image
           src={siteConfig.images.hero}
-          alt="Nandi Nursery and Gardens sprawling sunlit plant nursery grounds"
+          alt="Nandi Nursery and Gardens panoramic nursery grounds"
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-20 mix-blend-luminosity"
+          className="object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#081710]/95 via-[#0c1f17]/88 to-[#123525]/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0c1812] via-[#102119]/85 to-[#102119]/65" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Hero Copy */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-900/80 text-emerald-300 text-[11px] font-bold uppercase tracking-widest border border-emerald-700/60 font-mono">
-              <Sprout className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-              <span>
-                {siteConfig.metrics.acreage} ACRES NURSERY • WHOLESALE &amp; HOME GARDENS
+      <Container className="relative py-14 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left Concise Copy */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-white/25 bg-white shrink-0">
+                <Image
+                  src={siteConfig.images.logo}
+                  alt="Nandi Nursery and Gardens Seal"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              </div>
+              <span className="text-[13px] font-medium text-[#d9a02e]">
+                {siteConfig.brandName} • {siteConfig.metrics.acreage} acres
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-display tracking-tight leading-[1.12]">
-              India&apos;s Premier{" "}
-              <span className="text-amber-300">Wholesale Plant Nursery</span> &amp;
-              Curated Garden Center
+            <h1 className="text-[38px] sm:text-[52px] lg:text-[58px] font-display font-medium text-[#f2ede4] tracking-[-0.025em] leading-[1.06]">
+              Wholesale plants &amp; living gardens
             </h1>
 
-            <p className="text-stone-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Direct farm-gate plants from{" "}
-              <strong className="text-white">
-                {siteConfig.brandName}
-              </strong>{" "}
-              (also known as{" "}
-              <span className="text-emerald-200 font-medium">
-                Nandhi Nursery &amp; Gardens
-              </span>
-              ) for infrastructure projects, commercial landscaping, and
-              bespoke home &amp; villa gardens. Supplying avenue trees,
-              architectural palms, flowering shrubs, grafted fruits, fresh turf
-              rolls &amp; indoor foliage across all{" "}
-              {siteConfig.metrics.statesServed} states.
+            <p className="text-[#d6d2c9] text-[16px] sm:text-[18px] leading-[1.5] max-w-[32rem]">
+              Direct farm-gate trees, palms, fruit grafts, turf rolls, and
+              custom home landscaping across all {siteConfig.metrics.statesServed}{" "}
+              Indian states.
             </p>
 
-            {/* Primary CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/catalog"
+                className="h-12 px-6 rounded-lg bg-[#d9a02e] hover:bg-[#e5ae3e] text-[#102119] font-semibold text-[14px] inline-flex items-center gap-2 transition-colors duration-150"
+              >
+                <span>Explore plants</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              </Link>
+
               <button
                 type="button"
                 onClick={() => openModal()}
-                className="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-sm shadow-lg transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
+                className="h-12 px-5 rounded-lg bg-[#162b20]/90 hover:bg-[#1e372a] text-[#f2ede4] font-medium text-[14px] border border-white/15 transition-colors duration-150 cursor-pointer"
               >
-                <FileSpreadsheet className="w-4 h-4" />
-                <span>Submit Bulk RFQ / Garden Inquiry</span>
+                Request quote
               </button>
-
-              <a
-                href={buildWhatsAppUrl(
-                  "Hello Nandi Nursery & Gardens, I would like to share a plant list / garden requirement."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all active:scale-95 flex items-center gap-2 border border-emerald-700/80"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-300" />
-                <span>WhatsApp Desk ({siteConfig.contact.phoneDisplay})</span>
-              </a>
-
-              <a
-                href={`tel:${siteConfig.contact.phoneHref}`}
-                className="px-4 py-3.5 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 text-sm font-semibold flex items-center gap-2 border border-stone-700/80 font-mono"
-              >
-                <Phone className="w-4 h-4 text-emerald-400" />
-                <span>Call Farm Desk</span>
-              </a>
-            </div>
-
-            {/* Trust Checkmarks */}
-            <div className="pt-4 border-t border-stone-800/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-300 font-mono">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                100% GST Tax Invoiced
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                Phytosanitary Certified
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                Wholesale &amp; Home Garden Delivery
-              </span>
             </div>
           </div>
 
-          {/* Right Interactive Sector Matrix */}
-          <div className="lg:col-span-5 bg-[#091510]/92 backdrop-blur-md rounded-2xl p-6 sm:p-7 border border-emerald-900/70 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-emerald-900/60 pb-3 mb-4">
-              <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-emerald-700 bg-white shrink-0">
-                  <Image
-                    src={siteConfig.images.logo}
-                    alt="Nandi Nursery Circular Seal"
-                    fill
-                    sizes="40px"
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 font-mono block">
-                    PROCUREMENT &amp; GARDEN ENGINE
-                  </span>
-                  <h2 className="text-lg font-bold text-white font-display">
-                    Sector &amp; Buyer Matrix
-                  </h2>
-                </div>
-              </div>
-              <Layers className="w-5 h-5 text-emerald-400 shrink-0" />
+          {/* Right Visual 2x2 Photo Mosaic */}
+          <div className="lg:col-span-6 space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              {visualShowcase.map((tile) => {
+                const isActive = tile.id === activeId;
+                return (
+                  <button
+                    key={tile.id}
+                    type="button"
+                    onClick={() => setActiveId(tile.id)}
+                    className={`group relative aspect-[4/3] rounded-xl overflow-hidden border text-left transition-colors duration-150 cursor-pointer ${
+                      isActive ? "border-[#d9a02e]" : "border-white/15"
+                    }`}
+                  >
+                    <Image
+                      src={tile.image}
+                      alt={tile.label}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c1812]/90 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <span className="block text-[14px] font-medium text-[#f2ede4] leading-tight">
+                        {tile.label}
+                      </span>
+                      <span className="block text-[11px] font-mono text-[#d9a02e] mt-0.5 tabular-nums">
+                        {tile.spec}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-xs font-semibold mb-4">
-              {(
-                [
-                  { id: "nhai", label: "Highways & NHAI" },
-                  { id: "corporate", label: "Tech Parks & Resorts" },
-                  { id: "home", label: "Home & Villa Gardens" },
-                  { id: "orchard", label: "Orchards & Farms" },
-                ] as { id: SectorKey; label: string }[]
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setSector(tab.id)}
-                  className={`p-2.5 rounded-lg text-left transition-colors cursor-pointer ${
-                    sector === tab.id
-                      ? "bg-emerald-800 text-white shadow-xs border border-emerald-600/50"
-                      : "bg-stone-900/70 text-stone-400 hover:text-stone-200 border border-stone-800"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="bg-emerald-950/65 p-4 rounded-xl border border-emerald-800/45 space-y-2.5 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-amber-300 font-display text-sm">
-                  {active.title}
+            {/* Active Selection Bar */}
+            <div className="bg-[#162b20] rounded-xl px-4 py-3 border border-white/12 flex items-center justify-between gap-4">
+              <div className="text-[13px] truncate">
+                <span className="text-[#f2ede4] font-medium">
+                  {current.label}
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-900 text-emerald-200 shrink-0">
-                  {active.tag}
+                <span className="text-[#8b887e] ml-2 font-mono text-[12px]">
+                  {current.spec}
                 </span>
               </div>
-              <div className="text-stone-300 text-[11px] leading-relaxed">
-                <strong className="text-white block">
-                  Standard Specification:
-                </strong>
-                {active.spec}
-              </div>
-              <div className="text-stone-300 text-[11px] leading-relaxed">
-                <strong className="text-white block">
-                  Key Cultivated Varieties:
-                </strong>
-                {active.varieties}
-              </div>
-              <div className="text-stone-300 text-[11px] leading-relaxed">
-                <strong className="text-white block">
-                  Logistics &amp; Pack Format:
-                </strong>
-                {active.capacity}
-              </div>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-emerald-900/60 flex items-center justify-between gap-3">
               <Link
-                href="/landscaping-services"
-                className="text-xs text-stone-300 hover:text-white inline-flex items-center gap-1 font-mono underline"
+                href={current.href}
+                className="text-[13px] font-medium text-[#d9a02e] hover:underline inline-flex items-center gap-1 shrink-0"
               >
-                <span>Design &amp; Spec Standards</span>
-                <ArrowRight className="w-3 h-3" />
+                <span>Open</span>
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
               </Link>
-              <button
-                type="button"
-                onClick={() =>
-                  openModal(`Sector Inquiry: ${active.title} (${active.spec})`)
-                }
-                className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs shadow-xs cursor-pointer"
-              >
-                Get {sector === "home" ? "Garden" : "Sector"} Rate
-              </button>
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

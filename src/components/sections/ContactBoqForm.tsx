@@ -15,7 +15,7 @@ export function ContactBoqForm() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const formattedMsg = `*NANDI NURSERY & GARDENS — DIRECT DESK INQUIRY*
+  const formattedMsg = `Nandi Nursery & Gardens — Direct Desk Inquiry
 Name: ${name}
 Organization / Residence: ${company || "Individual"}
 Phone: ${phone}
@@ -32,44 +32,43 @@ ${message}`;
 
   if (submitted) {
     return (
-      <div className="bg-white rounded-2xl p-8 border border-stone-200 text-center space-y-4 shadow-xs">
-        <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8 text-emerald-800" />
+      <div className="bg-[#fdfbf7] rounded-2xl p-8 border border-[#1f1b16]/10 text-center space-y-4">
+        <div className="w-12 h-12 mx-auto rounded-full bg-[#efe9df] flex items-center justify-center">
+          <CheckCircle2 className="w-6 h-6 text-[#195e3d]" strokeWidth={1.5} />
         </div>
-        <h3 className="text-2xl font-bold font-display text-stone-950">
-          Requisition Ready for Transmission
+        <h3 className="text-[22px] font-display font-medium text-[#1a1d19]">
+          Requisition prepared
         </h3>
-        <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
-          Click below to send your compiled inquiry instantly to our sourcing
-          officers via WhatsApp or Email for farm-gate pricing and live stock
-          photographs.
+        <p className="text-[14px] text-[#4c534a] max-w-md mx-auto leading-relaxed">
+          Send your compiled inquiry via WhatsApp or Email for farm-gate
+          pricing and live yard photographs.
         </p>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <a
             href={buildWhatsAppUrl(formattedMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-2"
+            className="h-10 px-5 rounded-lg bg-[#195e3d] hover:bg-[#102119] text-[#f2ede4] font-medium text-[13px] inline-flex items-center gap-2"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>Send on WhatsApp Now</span>
+            <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+            <span>Send on WhatsApp</span>
           </a>
           <a
             href={`mailto:${siteConfig.contact.rfqEmail}?subject=${encodeURIComponent(
               `${requirementType} - ${name}`
             )}&body=${encodeURIComponent(formattedMsg)}`}
-            className="px-5 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs inline-flex items-center gap-2"
+            className="h-10 px-5 rounded-lg bg-[#102119] hover:bg-[#162b20] text-[#f2ede4] font-medium text-[13px] inline-flex items-center gap-2"
           >
-            <Mail className="w-4 h-4" />
-            <span>Send via Email</span>
+            <Mail className="w-4 h-4" strokeWidth={1.5} />
+            <span>Send via email</span>
           </a>
         </div>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="text-xs text-stone-500 underline pt-2 cursor-pointer"
+          className="text-[13px] text-[#6c7469] underline pt-2 cursor-pointer"
         >
-          Modify Inquiry
+          Modify inquiry
         </button>
       </div>
     );
@@ -78,21 +77,21 @@ ${message}`;
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-5"
+      className="bg-[#fdfbf7] rounded-2xl p-6 sm:p-8 border border-[#1f1b16]/10 space-y-5"
     >
-      <div>
-        <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-emerald-800">
-          BOQ &amp; GARDEN DESIGN DESK
-        </span>
-        <h2 className="text-2xl font-extrabold font-display text-stone-950 mt-0.5">
-          Submit Plant Schedule or Garden Request
+      <div className="space-y-1">
+        <p className="text-[13px] font-medium text-[#195e3d]">
+          BOQ &amp; garden consultation desk
+        </p>
+        <h2 className="text-[24px] font-display font-medium text-[#1a1d19]">
+          Submit plant schedule or garden request
         </h2>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1">
-            Full Name *
+          <label className="block text-[13px] font-medium text-[#1a1d19] mb-1.5">
+            Full name
           </label>
           <input
             type="text"
@@ -100,57 +99,57 @@ ${message}`;
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+            className="w-full h-10 px-3.5 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1">
-            Company / Villa / Project Name
+          <label className="block text-[13px] font-medium text-[#1a1d19] mb-1.5">
+            Company or villa name
           </label>
           <input
             type="text"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Optional for homeowners"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+            className="w-full h-10 px-3.5 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1">
-            Phone / WhatsApp *
+          <label className="block text-[13px] font-medium text-[#1a1d19] mb-1.5">
+            Phone / WhatsApp
           </label>
           <input
             type="tel"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+            placeholder="+91"
+            className="w-full h-10 px-3.5 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1">
-            Delivery City / Site Location *
+          <label className="block text-[13px] font-medium text-[#1a1d19] mb-1.5">
+            Delivery city &amp; state
           </label>
           <input
             type="text"
             required
             value={siteLocation}
             onChange={(e) => setSiteLocation(e.target.value)}
-            placeholder="City & State"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+            placeholder="Bengaluru, Karnataka"
+            className="w-full h-10 px-3.5 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-stone-700 mb-1">
-          Requirement Category
+        <label className="block text-[13px] font-medium text-[#1a1d19] mb-1.5">
+          Requirement category
         </label>
         <select
           value={requirementType}
           onChange={(e) => setRequirementType(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs bg-white"
+          className="w-full h-10 px-3.5 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee]"
         >
           <option value="Wholesale Bulk Plant BOQ">
             Wholesale Bulk Plant BOQ (Trees / Palms / Shrubs)
@@ -162,7 +161,7 @@ ${message}`;
             Terrace / Balcony Garden &amp; Fruit Pots
           </option>
           <option value="Natural Lawn Turf Rolls">
-            Fresh Lawn Grass Carpet Rolls (Korean Velvet / Bermuda 419)
+            Fresh Lawn Grass Carpet Rolls
           </option>
           <option value="Commercial Fruit Orchard Saplings">
             High-Density Grafted Fruit Orchard Saplings
@@ -174,35 +173,35 @@ ${message}`;
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-stone-700 mb-1">
-          Species List, Quantities, Heights or Lawn Sq. Ft. *
+        <label className="block text-[13px] font-medium text-[#1a1d19] mb-1.5">
+          Species list, heights or lawn area
         </label>
         <textarea
           required
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Example: 200 Peltophorum (10ft), 1,500 Dwarf Ixora, 4,000 sq ft Korean Velvet lawn grass to Bengaluru..."
-          className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-800"
+          placeholder="Example: 200 Peltophorum (10ft), 1,500 Dwarf Ixora, 4,000 sq ft Korean Velvet lawn grass to Bengaluru"
+          className="w-full p-3.5 rounded-lg border border-[#1f1b16]/15 text-[13px] bg-[#f7f4ee] focus:outline-none focus:border-[#195e3d]"
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#1f1b16]/10">
         <a
           href={buildWhatsAppUrl(formattedMsg)}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-1.5"
+          className="h-10 px-4 rounded-lg bg-[#195e3d] hover:bg-[#102119] text-[#f2ede4] font-medium text-[13px] inline-flex items-center gap-2"
         >
-          <MessageCircle className="w-4 h-4" />
-          <span>Direct WhatsApp Desk</span>
+          <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+          <span>WhatsApp desk</span>
         </a>
         <button
           type="submit"
-          className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs inline-flex items-center gap-2 shadow-sm cursor-pointer"
+          className="h-10 px-5 rounded-lg bg-[#d9a02e] hover:bg-[#e5ae3e] text-[#102119] font-semibold text-[13px] inline-flex items-center gap-2 cursor-pointer"
         >
-          <Send className="w-3.5 h-3.5" />
-          <span>Prepare &amp; Submit Requisition</span>
+          <Send className="w-4 h-4" strokeWidth={1.5} />
+          <span>Prepare requisition</span>
         </button>
       </div>
     </form>

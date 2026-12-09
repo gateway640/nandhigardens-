@@ -262,6 +262,17 @@ export function SiteHeader() {
                   ))}
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openModal();
+                }}
+                className="w-full h-11 rounded-lg bg-[#102119] text-[#f2ede4] font-medium text-[13px] cursor-pointer tabular-nums"
+              >
+                Request quote{items.length > 0 ? ` (${items.length})` : ""}
+              </button>
             </Container>
           </div>
         )}

@@ -1,35 +1,36 @@
 /**
  * Central Business, Brand, Contact & World-Class SEO Configuration
- * Edit this single file to update business details, phone/WhatsApp, address,
- * geo coordinates, domain canonical URL, and nursery video tour across every page,
- * JSON-LD structured data graph, XML sitemap, robots.txt, and llms.txt.
+ * Update NEXT_PUBLIC_SITE_URL in .env.local (or below) before production deployment.
  */
+
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nandinursery.com";
+const normalizedUrl = rawUrl.replace(/\/+$/, "");
 
 export const siteConfig = {
   brandName: "Nandi Nursery & Gardens",
-  legalName: "Nandi Nursery & Gardens — Wholesale & Retail Horticulture",
-  /** Includes user's alternate spelling so search & AI engines index both seamlessly */
+  legalName: "Nandi Nursery & Gardens — Wholesale & Curated Horticulture",
+  /** Alternate brand spellings so search & AI crawlers connect every variation */
   alternateNames: [
     "Nandhi Nursery & Gardens",
     "Nandhi Nursery",
     "Nandi Plant Nursery",
+    "Nandi Gardens",
     "Nandi Wholesale Nursery",
   ],
-  tagline: "Wholesale Bulk Plants Supplier & Curated Home Gardens",
-  /** Update this to your live production domain (no trailing slash) */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.nandinursery.com",
+  tagline: "Wholesale Plant Nursery, Living Gardens & Landscape Design",
+  url: normalizedUrl,
   locale: "en_IN",
   language: "en-IN",
   foundedYear: 2012,
 
-  /** Direct Contact & Sourcing Desk (Update with your live number & email) */
+  /** Direct Contact & Sourcing Desk */
   contact: {
     phoneDisplay: "+91 98765 43210",
     phoneHref: "+919876543210",
     whatsappNumber: "919876543210",
     email: "hello@nandinursery.com",
     rfqEmail: "rfq@nandinursery.com",
-    operatingHours: "Daily: 07:00 AM – 07:00 PM IST (Container Loading 24/7)",
+    operatingHours: "Daily: 07:00 AM – 07:00 PM IST (Dispatch 24/7)",
     openingHoursSchema: {
       days: [
         "Monday",
@@ -45,11 +46,11 @@ export const siteConfig = {
     },
   },
 
-  /** Headquarters & Nursery Yard Address (Update with your exact facility location) */
+  /** Headquarters & Primary Growing Corridor */
   location: {
-    streetAddress: "Nursery Boulevard, Main Horticulture Corridor",
-    locality: "Kadiyam / South India Growing Belt",
-    region: "Andhra Pradesh & South India Network",
+    streetAddress: "Nursery Boulevard, NH-16 Horticulture Belt",
+    locality: "Kadiyam – Rajahmundry Corridor",
+    region: "Andhra Pradesh",
     postalCode: "533126",
     country: "IN",
     countryName: "India",
@@ -60,7 +61,36 @@ export const siteConfig = {
     mapsUrl: "https://maps.google.com/?q=16.9174,81.8344",
   },
 
-  /** Authority Credentials & Metrics */
+  /** Priority Local & National Areas Served (feeds Schema.org LocalBusiness & GardenStore) */
+  serviceAreas: [
+    "Visakhapatnam (Vizag)",
+    "Vijayawada",
+    "Rajahmundry",
+    "Kadiyam",
+    "Kakinada",
+    "Guntur",
+    "Amaravati",
+    "Tirupati",
+    "Nellore",
+    "Hyderabad",
+    "Warangal",
+    "Bengaluru",
+    "Chennai",
+    "Coimbatore",
+    "Kochi",
+    "Mumbai",
+    "Pune",
+    "Delhi NCR",
+    "Kolkata",
+    "Ahmedabad",
+    "Andhra Pradesh",
+    "Telangana",
+    "Tamil Nadu",
+    "Karnataka",
+    "India",
+  ],
+
+  /** Authority Metrics */
   metrics: {
     acreage: "500+",
     acreageLabel: "Acres Cultivated",
@@ -72,23 +102,19 @@ export const siteConfig = {
     reviewCount: "1420",
   },
 
-  /**
-   * Nursery Video Tour Config
-   * Drop an MP4 file at `public/videos/nursery-tour.mp4` OR set `youtubeEmbedUrl`
-   * to automatically render a live embedded video player alongside the interactive tour!
-   */
+  /** Nursery Video Tour Config */
   videoTour: {
-    title: "Nandi Nursery & Gardens — 500-Acre Growing Grounds & Dispatch Tour",
+    title: "Nandi Nursery & Gardens — Growing Grounds & Garden Showcase",
     description:
-      "Walk through our field-hardened avenue tree avenues, shade-house flowering ornamentals, grafted fruit beds, and multi-tier racked container loading operations.",
+      "Visual walkthrough of field-hardened avenue trees, architectural palms, flowering ornamentals, grafted fruit orchards, and villa lawn turf.",
     durationIso: "PT2M45S",
     uploadDate: "2026-10-15",
-    mp4Url: "", // e.g. "/videos/nursery-tour.mp4"
-    youtubeEmbedUrl: "", // e.g. "https://www.youtube.com/embed/YOUR_VIDEO_ID"
+    mp4Url: "",
+    youtubeEmbedUrl: "",
     posterImage: "/images/nandi-nursery-panoramic-grounds.jpg",
   },
 
-  /** Primary Brand Media */
+  /** Brand Media */
   images: {
     logo: "/images/nandi-nursery-gardens-logo.jpg",
     hero: "/images/nandi-nursery-panoramic-grounds.jpg",
@@ -96,7 +122,7 @@ export const siteConfig = {
     animatedEmblem: "/images/nandi-plant-animated.svg",
   },
 
-  /** Social & Verification Profiles */
+  /** Social Profiles */
   social: {
     instagram: "https://www.instagram.com/nandinurserygardens",
     youtube: "https://www.youtube.com/@nandinurserygardens",
@@ -104,7 +130,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/nandi-nursery-gardens",
   },
 
-  /** Optional Search Console Verification Meta Tokens */
+  /** Search Console / Bing Verification */
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || "",
     bing: process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
@@ -113,32 +139,33 @@ export const siteConfig = {
   /** Global Default SEO Metadata */
   seo: {
     defaultTitle:
-      "Nandi Nursery & Gardens | Wholesale Bulk Plants Supplier & Curated Garden Center India",
+      "Nandi Nursery & Gardens | Best Plant Nursery, Gardens & Wholesale Plants India",
     titleTemplate: "%s | Nandi Nursery & Gardens",
     defaultDescription:
-      "Nandi Nursery & Gardens (Nandhi Nursery) is India's premier wholesale bulk plants supplier & curated home garden center. Direct farm-gate avenue trees, exotic palms, flowering shrubs, grafted fruit plants, lawn turf & landscape design.",
+      "Nandi Nursery & Gardens (Nandhi Nursery) — India's trusted plant nursery & garden center serving Vizag, Vijayawada, Rajahmundry, Hyderabad, Bengaluru, Chennai & all 28 states. Best gardens, wholesale avenue trees, palms, fruit grafts, lawn turf & turnkey landscaping.",
     primaryKeywords: [
-      "Nandi Nursery & Gardens",
-      "Nandhi Nursery & Gardens",
+      "Nandi Nursery and Gardens",
+      "Nandhi Nursery and Gardens",
       "Nandhi nursery",
+      "best gardens in vizag",
+      "best gardens in vijayawada",
+      "plant nursery near me",
+      "nearest plant nursery and gardens",
+      "plant nursery in visakhapatnam",
+      "plant nursery in vijayawada",
       "wholesale plants supplier India",
       "bulk plants supplier",
-      "wholesale plants seller in India",
-      "landscape plants wholesale",
-      "avenue shade trees bulk",
       "home garden plants nursery",
       "garden landscaping services",
       "natural lawn grass turf rolls",
-      "grafted fruit plants nursery",
-      "tropical palms wholesale India",
-      "Kadiyam wholesale plant nursery",
+      "kadiyam wholesale nursery",
     ],
   },
 } as const;
 
 export function buildWhatsAppUrl(customMessage?: string): string {
   const defaultMsg =
-    "Hello Nandi Nursery & Gardens, I would like to inquire about plants / request a quotation.";
+    "Hello Nandi Nursery & Gardens, I would like to inquire about plants or garden landscaping.";
   return `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
     customMessage || defaultMsg
   )}`;

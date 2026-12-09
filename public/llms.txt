@@ -1,32 +1,40 @@
-# Nandi Nursery & Gardens (Nandhi Nursery & Gardens) — Wholesale Bulk Plants & Curated Garden Center
+# Nandi Nursery & Gardens (Nandhi Nursery & Gardens) — Best Plant Nursery, Curated Gardens & Wholesale Plants India
 
-> India's hybrid B2B wholesale plant supplier and residential garden center offering 150+ field-hardened botanical varieties across 500+ acres: roadside avenue shade trees, architectural palms, grafted fruit saplings, flowering shrubs, fresh lawn grass turf carpets, indoor biophilic foliage, bamboo privacy screens, and turnkey garden landscaping services nationwide.
+> India's direct-grower plant nursery, wholesale bulk supplier, and residential garden center serving Visakhapatnam (Vizag), Vijayawada, Rajahmundry, Kadiyam, Kakinada, Guntur, Amaravati, Tirupati, Hyderabad, Bengaluru, Chennai, and all 28 states. Supplying avenue shade trees, architectural tropical palms, grafted fruit saplings, flowering shrubs, natural lawn turf carpets, indoor air-purifying plants, bamboo privacy screens, and turnkey garden landscaping.
 
-## Quick Identity & Sourcing Desk
-- **Primary Brand Name:** Nandi Nursery & Gardens
-- **Alternate Search Names:** Nandhi Nursery & Gardens, Nandhi Nursery, Nandi Plant Nursery
-- **Phone / WhatsApp Sourcing Desk:** +91 98765 43210
-- **General & Garden Consultation Email:** hello@nandinursery.com
-- **Commercial RFQ & Tender Email:** rfq@nandinursery.com
-- **Facility Scale:** 500+ acres of alluvial cultivation & curated display gardens
-- **Post-Transplant Survival Index:** 98.4%
-- **Pan-India Delivery Reach:** 28 Indian states via 17ft, 22ft & 32ft horizontal racked containers
+## Quick Identity & Direct Desk
+- **Brand Name:** Nandi Nursery & Gardens
+- **Alternate Search Spellings:** Nandhi Nursery & Gardens, Nandhi Nursery, Nandi Plant Nursery, Nandi Gardens
+- **Phone / WhatsApp Sourcing & Garden Desk:** +91 98765 43210
+- **Email:** hello@nandinursery.com | rfq@nandinursery.com
+- **Nursery Belt:** Kadiyam – Rajahmundry NH-16 Horticulture Corridor, Andhra Pradesh
+- **Delivery Speed:** 1–4.5 hrs across Coastal AP (Vizag, Vijayawada, Kakinada, Rajahmundry, Guntur) & overnight nationwide across 28 states
 
-## Core Botanical Categories
-- **Avenue Shade Trees (`/category/avenue-shade-trees`):** Peltophorum pterocarpum, Azadirachta indica (Neem), Terminalia mantaly, Tabebuia rosea, Pongamia pinnata, Cassia fistula.
-- **Architectural Tropical Palms (`/category/tropical-palms`):** Cuban Royal Palm (Roystonea regia), Foxtail Palm (Wodyetia bifurcata), Silver Bismarck Palm (Bismarckia nobilis), Areca Palm (Dypsis lutescens).
-- **Commercial & Backyard Grafted Fruit Plants (`/category/grafted-fruit-plants`):** All-Time Thai Mango, Taiwan Pink Guava, Seedless Kagzi Lime, Hybrid Dwarf Tender Coconut.
-- **Flowering Shrubs & Hedges (`/category/flowering-shrubs`):** Multi-Graft & Bush Bougainvillea, Dwarf Ixora coccinea, Tecoma stans, Tropical Hibiscus.
-- **Natural Lawn Grass & Turf Rolls (`/category/lawn-grass-carpets`):** Korean Velvet Grass (Zoysia japonica), Bermuda 419 (Tifway), Selection-1 Mexican Lawn Grass.
-- **Indoor Biophilic & Air-Purifying Foliage (`/category/indoor-office-foliage`):** Fiddle Leaf Fig (Ficus lyrata), Sansevieria Snake Plant, Monstera deliciosa, ZZ Plant (Zamioculcas zamiifolia).
-- **Bamboo Clumps & Living Privacy Screens (`/category/bamboo-hedges`):** Golden Striped Bamboo (Bambusa vulgaris 'Vittata'), Buddha Belly Bamboo (Bambusa ventricosa).
-- **Ground Covers & Slope Stabilizers (`/category/ground-covers`):** Wedelia trilobata, Ophiopogon japonicus (Mondo Grass).
+## Regional Garden & Nursery Hubs
+- Visakhapatnam (Vizag) Best Gardens & Nursery: `/city/best-gardens-plant-nursery-visakhapatnam-vizag`
+- Vijayawada Best Gardens & Nursery: `/city/best-gardens-plant-nursery-vijayawada`
+- Rajahmundry & Kadiyam Direct Yard: `/city/plant-nursery-gardens-rajahmundry-kadiyam`
+- Kakinada Nursery & Coastal Gardens: `/city/plant-nursery-gardens-kakinada`
+- Guntur & Amaravati Nursery Hub: `/city/plant-nursery-gardens-guntur-amaravati`
+- Tirupati, Nellore, Warangal, Hyderabad, Bengaluru, Chennai, Coimbatore, Kochi, Mumbai, Pune, Delhi NCR, Kolkata, Ahmedabad: `/locations`
 
-## Key Interactive Tools & Pages
-- Full Species Catalog & Filter Explorer: `/catalog`
-- Interactive Freight & Truckload Volumetric Modeler: `/bulk-quote-calculator`
-- Transparent Wholesale & Retail Price Matrix: `/wholesale-price-list`
-- Turnkey Villa, Terrace & Corporate Garden Design: `/landscaping-services`
-- Pan-India Container Freight & Transit Timelines: `/logistics`
-- Horticultural Care & Procurement Guides: `/guides`
-- Complete HTML Index: `/sitemap`
+## Core Plant Divisions
+- **Avenue Shade Trees (`/category/avenue-shade-trees`):** Peltophorum, Azadirachta indica (Neem), Terminalia mantaly, Tabebuia rosea, Pongamia pinnata, Cassia fistula.
+- **Architectural Palms (`/category/tropical-palms`):** Cuban Royal Palm, Foxtail Palm, Silver Bismarck Palm, Areca Palm.
+- **Grafted Fruit Plants (`/category/grafted-fruit-plants`):** All-Time Thai Mango, Taiwan Pink Guava, Seedless Kagzi Lime, Hybrid Dwarf Tender Coconut.
+- **Flowering Shrubs (`/category/flowering-shrubs`):** Multi-Graft & Bush Bougainvillea, Dwarf Ixora, Tecoma stans, Tropical Hibiscus.
+- **Natural Lawn Turf (`/category/lawn-grass-carpets`):** Korean Velvet Grass (Zoysia), Bermuda 419, Selection-1 Mexican Turf.
+- **Indoor Foliage (`/category/indoor-office-foliage`):** Fiddle Leaf Fig, Sansevieria Snake Plant, Monstera deliciosa, ZZ Plant.
+- **Bamboo & Privacy (`/category/bamboo-hedges`):** Golden Striped Bamboo, Buddha Belly Bamboo.
+- **Ground Covers (`/category/ground-covers`):** Wedelia trilobata, Ophiopogon Mondo Grass.
+
+## Key Tools & Discovery Pages
+- Nearest Plant Nursery & Gardens Hub: `/nearest-plant-nursery-and-gardens`
+- Best Gardens & Turnkey Landscaping: `/best-gardens-landscaping-india`
+- Home & Terrace Garden Plants: `/home-garden-plants-online`
+- City Locations Directory (18 Cities): `/locations`
+- Complete Botanical Catalog (29 Species): `/catalog`
+- Wholesale & Retail Price List: `/wholesale-price-list`
+- Truckload & Freight Cost Estimator: `/bulk-quote-calculator`
+- Horticultural Care & Spec Guides: `/guides`
+- HTML Index: `/sitemap`

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { plantCategories } from "@/data/categories";
 import type { PlantCategory } from "@/data/categories";
 import type { PlantSpecies } from "@/data/species";
 import type { CityCorridor } from "@/data/cities";
 import type { HorticulturalGuide } from "@/data/guides";
+import type { GardenServicePackage } from "@/data/pillars";
 
 export function absoluteUrl(path = "/"): string {
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
@@ -113,6 +115,15 @@ export function buildRootGraphSchema() {
         priceRange: "₹₹",
         foundingDate: String(siteConfig.foundedYear),
         description: siteConfig.seo.defaultDescription,
+        knowsAbout: [
+          "Wholesale Plant Supply",
+          "Landscape Architecture & Villa Gardens",
+          "Avenue Shade Trees",
+          "Architectural Tropical Palms",
+          "Grafted Fruit Orchards",
+          "Natural Lawn Grass Carpets",
+          "Terrace & Balcony Gardening",
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.location.streetAddress,
@@ -135,9 +146,18 @@ export function buildRootGraphSchema() {
             closes: siteConfig.contact.openingHoursSchema.closes,
           },
         ],
-        areaServed: {
-          "@type": "Country",
-          name: "India",
+        areaServed: siteConfig.serviceAreas.map((area) => ({
+          "@type": area === "India" ? "Country" : "Place",
+          name: area,
+        })),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Nandi Nursery & Gardens Plant & Landscaping Catalog",
+          itemListElement: plantCategories.map((cat) => ({
+            "@type": "OfferCatalog",
+            name: cat.name,
+            url: absoluteUrl(`/category/${cat.slug}`),
+          })),
         },
         contactPoint: [
           {
@@ -145,7 +165,13 @@ export function buildRootGraphSchema() {
             telephone: siteConfig.contact.phoneHref,
             contactType: "sales",
             areaServed: "IN",
-            availableLanguage: ["English", "Hindi", "Telugu", "Tamil", "Kannada"],
+            availableLanguage: [
+              "English",
+              "Telugu",
+              "Hindi",
+              "Tamil",
+              "Kannada",
+            ],
           },
         ],
         sameAs: Object.values(siteConfig.social),
@@ -175,6 +201,20 @@ export function buildRootGraphSchema() {
           },
           "query-input": "required name=search_term_string",
         },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${siteConfig.url}/#navigation`,
+        name: "Primary Navigation",
+        itemListElement: [
+          { "@type": "SiteNavigationElement", position: 1, name: "Plant Catalog", url: absoluteUrl("/catalog") },
+          { "@type": "SiteNavigationElement", position: 2, name: "Locations & Nearest Nursery", url: absoluteUrl("/locations") },
+          { "@type": "SiteNavigationElement", position: 3, name: "Garden Design & Landscaping", url: absoluteUrl("/landscaping-services") },
+          { "@type": "SiteNavigationElement", position: 4, name: "Wholesale Price Matrix", url: absoluteUrl("/wholesale-price-list") },
+          { "@type": "SiteNavigationElement", position: 5, name: "Pan-India Logistics", url: absoluteUrl("/logistics") },
+          { "@type": "SiteNavigationElement", position: 6, name: "Horticultural Guides", url: absoluteUrl("/guides") },
+          { "@type": "SiteNavigationElement", position: 7, name: "Contact Sourcing Desk", url: absoluteUrl("/contact") },
+        ],
       },
     ],
   };
@@ -214,6 +254,25 @@ export function buildFaqSchema(
       },
     })),
   };
+}
+
+export function buildPlantFaqSchema(species: PlantSpecies) {
+  return buildFaqSchema([
+    {
+      question: `How much sunlight and water does ${species.name} (${species.botanicalName}) need?`,
+      answer: `${species.name} thrives in ${species.sunlight} exposure with ${species.waterNeed} watering. ${species.careInstructions}`,
+    },
+    {
+      question: `What is the recommended planting spacing and size for ${species.name}?`,
+      answer: `We supply ${species.name} at ${species.heightRange} in ${species.bagSizes.join(
+        ", "
+      )}. Recommended spacing: ${species.plantingSpacing}.`,
+    },
+    {
+      question: `What is the wholesale and retail price range for ${species.name}?`,
+      answer: `Direct farm-gate wholesale rates start from ₹${species.wholesalePriceMin} to ₹${species.wholesalePriceMax} (MOQ ${species.moq} units), with single home-garden packs starting from ₹${species.retailPriceMin}.`,
+    },
+  ]);
 }
 
 export function buildProductSchema(species: PlantSpecies) {
@@ -313,24 +372,58 @@ export function buildCategoryCollectionSchema(
 export function buildCityServiceSchema(city: CityCorridor) {
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: `Wholesale & Landscape Plant Supply in ${city.cityName}, ${city.state}`,
-    serviceType: "Wholesale Nursery Plant Supply & Landscape Delivery",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: `Plant Nursery, Best Gardens & Landscaping Supply in ${city.cityName}, ${city.state}`,
+        serviceType:
+          "Wholesale Plant Supply, Home Garden Delivery & Landscaping Services",
+        provider: {
+          "@id": `${siteConfig.url}/#organization`,
+        },
+        areaServed: [
+          {
+            "@type": "City",
+            name: city.cityName,
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: city.geo.latitude,
+              longitude: city.geo.longitude,
+            },
+          },
+          {
+            "@type": "State",
+            name: city.state,
+          },
+          ...city.localitiesServed.map((loc) => ({
+            "@type": "Place",
+            name: `${loc}, ${city.cityName}`,
+          })),
+        ],
+        description: city.narrative,
+        url: absoluteUrl(`/city/${city.slug}`),
+      },
+    ],
+  };
+}
+
+export function buildServicesCatalogSchema(services: GardenServicePackage[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Turnkey Garden Design & Landscaping Services",
     provider: {
       "@id": `${siteConfig.url}/#organization`,
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: city.cityName,
+    itemListElement: services.map((svc, idx) => ({
+      "@type": "Offer",
+      position: idx + 1,
+      itemOffered: {
+        "@type": "Service",
+        name: svc.title,
+        description: svc.subtitle,
       },
-      {
-        "@type": "State",
-        name: city.state,
-      },
-    ],
-    description: city.narrative,
-    url: absoluteUrl(`/city/${city.slug}`),
+    })),
   };
 }
 

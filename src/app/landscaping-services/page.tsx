@@ -4,7 +4,11 @@ import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { gardenServices } from "@/data/pillars";
 import { plantCategories } from "@/data/categories";
-import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
+import {
+  createPageMetadata,
+  buildBreadcrumbSchema,
+  buildServicesCatalogSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -34,6 +38,7 @@ export default function LandscapingServicesPage() {
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={buildServicesCatalogSchema(gardenServices)} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

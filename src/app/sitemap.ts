@@ -6,6 +6,10 @@ import { cityCorridors } from "@/data/cities";
 import { horticulturalGuides } from "@/data/guides";
 import { pillarPages } from "@/data/pillars";
 
+function imgUrl(path: string): string {
+  return path.startsWith("http") ? path : `${siteConfig.url}${path}`;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-09");
 
@@ -15,12 +19,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "daily",
       priority: 1.0,
+      images: [
+        imgUrl(siteConfig.images.hero),
+        imgUrl(siteConfig.images.logo),
+      ],
     },
     {
       url: `${siteConfig.url}/catalog`,
       lastModified,
       changeFrequency: "daily",
       priority: 0.95,
+    },
+    {
+      url: `${siteConfig.url}/locations`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${siteConfig.url}/landscaping-services`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.92,
+      images: [
+        imgUrl("/images/luxury-garden-design-landscaping.jpg"),
+        imgUrl("/images/rooftop-terrace-garden-sanctuary.jpg"),
+      ],
     },
     {
       url: `${siteConfig.url}/wholesale-price-list`,
@@ -33,12 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.85,
-    },
-    {
-      url: `${siteConfig.url}/landscaping-services`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
     },
     {
       url: `${siteConfig.url}/logistics`,
@@ -56,7 +74,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.url}/about`,
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.82,
+      images: [imgUrl(siteConfig.images.logo)],
     },
     {
       url: `${siteConfig.url}/contact`,
@@ -84,6 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.9,
+    images: [imgUrl(c.image)],
   }));
 
   const speciesRoutes: MetadataRoute.Sitemap = plantSpeciesList.map((sp) => ({
@@ -91,13 +111,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.85,
+    images: [imgUrl(sp.image)],
   }));
 
   const cityRoutes: MetadataRoute.Sitemap = cityCorridors.map((city) => ({
     url: `${siteConfig.url}/city/${city.slug}`,
     lastModified,
     changeFrequency: "weekly",
-    priority: 0.88,
+    priority: city.region === "Coastal AP" ? 0.94 : 0.88,
   }));
 
   const guideRoutes: MetadataRoute.Sitemap = horticulturalGuides.map((g) => ({
@@ -105,6 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(g.updatedDate),
     changeFrequency: "monthly",
     priority: 0.82,
+    images: [imgUrl(g.image)],
   }));
 
   return [

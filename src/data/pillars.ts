@@ -14,6 +14,143 @@ export interface PillarPageData {
 
 export const pillarPages: PillarPageData[] = [
   {
+    slug: "nearest-plant-nursery-and-gardens",
+    eyebrow: "Local garden center & display grounds",
+    h1: "Nearest Plant Nursery &",
+    h1Accent: "Curated Gardens",
+    lead: "Searching for the nearest plant nursery or best gardens around Visakhapatnam (Vizag), Vijayawada, Rajahmundry, Kakinada, Guntur, Hyderabad, Bengaluru, or Chennai? Order farm-fresh trees, palms, flowers, fruit grafts, and lawn turf directly from Nandi Nursery & Gardens.",
+    metaTitle:
+      "Nearest Plant Nursery & Best Gardens | Vizag, Vijayawada & South India | Nandi Nursery",
+    metaDesc:
+      "Find your nearest plant nursery and best curated gardens at Nandi Nursery & Gardens. Express delivery across Vizag, Vijayawada, Rajahmundry, Kakinada, Guntur, Hyderabad & Bengaluru.",
+    keywords: [
+      "nearest plant nursery",
+      "nearest gardens and nursery",
+      "plant nursery near me",
+      "best gardens in vizag",
+      "best gardens in vijayawada",
+      "home garden plants near me",
+    ],
+    highlights: [
+      {
+        title: "Same-Day Coastal AP Dispatch",
+        detail:
+          "Reaching Rajahmundry, Kakinada, Vijayawada, Guntur, and Visakhapatnam (Vizag) in 1 to 4.5 hours along NH-16.",
+      },
+      {
+        title: "Single Pot to Full Villa Setup",
+        detail:
+          "Pick backyard fruit grafts, balcony flowers, indoor air-purifiers, or full Korean Velvet lawn installation.",
+      },
+      {
+        title: "Live Video Yard Selection",
+        detail:
+          "Verify plant heights, flowering condition, and pot health on WhatsApp video before van dispatch.",
+      },
+    ],
+    bodyParagraphs: [
+      "When searching for the nearest plant nursery or best gardens in Visakhapatnam (Vizag), Vijayawada, Rajahmundry, Kakinada, or Hyderabad, visiting small roadside resellers often means sun-stressed plants at inflated prices. Nandi Nursery & Gardens (Nandhi Nursery) grows stock directly across fertile alluvial beds so every sapling arrives vibrant and well-rooted.",
+      "From single-family apartment balconies and coastal villa lawns to 10-acre estate plantations, our horticulturists tailor plant selection to your exact soil, sunlight, and coastal wind conditions.",
+    ],
+    faqs: [
+      {
+        question:
+          "Can home gardeners order plants without large wholesale minimums?",
+        answer:
+          "Yes! Across Coastal Andhra Pradesh and metro hubs we provide single-specimen palms, terrace fruit sets, flowering packs, and residential lawn turf rolls.",
+      },
+    ],
+  },
+  {
+    slug: "best-gardens-landscaping-india",
+    eyebrow: "Landscape design & garden showcase",
+    h1: "Best Gardens &",
+    h1Accent: "Turnkey Landscaping",
+    lead: "Crafting lush, enduring gardens across villas, resorts, rooftops, and commercial campuses—combining Korean Velvet turf, flowering perennials, privacy bamboo, and automated drip irrigation.",
+    metaTitle:
+      "Best Gardens & Turnkey Garden Landscaping in Vizag, Vijayawada & South India | Nandi Nursery",
+    metaDesc:
+      "Transform empty plots, villas, and terraces into India's best gardens. Custom garden design, lawn turf laying, vertical screens & drip irrigation by Nandi Nursery & Gardens.",
+    keywords: [
+      "best gardens in vizag",
+      "best gardens in vijayawada",
+      "garden landscaping company",
+      "villa garden design",
+      "terrace garden makers",
+    ],
+    highlights: [
+      {
+        title: "Coastal & Heat-Smart Palettes",
+        detail:
+          "Every garden pairs resilient native trees with effortless tropical blooms suited to Indian summers.",
+      },
+      {
+        title: "Fresh Morning-Cut Lawn Carpets",
+        detail:
+          "Zero-weed Korean Velvet Zoysia and Bermuda 419 laid over laser-graded porous soil beds.",
+      },
+      {
+        title: "Zero Middleman Plant Pricing",
+        detail:
+          "Direct nursery supply cuts total garden creation cost while upgrading mature tree and palm sizes.",
+      },
+    ],
+    bodyParagraphs: [
+      "A great garden thrives effortlessly when every plant matches its microclimate. Our garden architects combine architectural canopy height (Terminalia Mantaly, Royal Palms), mid-level seasonal blooms (Hibiscus, Bougainvillea, Dwarf Ixora), and clean edge covers (Mondo Grass, Wedelia) backed by automated timer drip lines.",
+    ],
+    faqs: [
+      {
+        question: "How long does a complete villa or terrace garden take?",
+        answer:
+          "Terrace gardens install cleanly in 2–5 days, while complete villa soil grading, lawn turf, palm placement, and drip irrigation complete in 7–21 days.",
+      },
+    ],
+  },
+  {
+    slug: "home-garden-plants-online",
+    eyebrow: "Residential garden center",
+    h1: "Home & Terrace",
+    h1Accent: "Garden Plants",
+    lead: "Curated low-maintenance flowering ornamentals, early-fruiting terrace mango & guava grafts, bamboo privacy screens, and air-purifying indoor houseplants delivered fresh from our growing beds.",
+    metaTitle:
+      "Home Garden & Terrace Plants Online | Fruit Grafts & Flowers | Nandi Nursery",
+    metaDesc:
+      "Shop shade-hardened indoor air purifiers, terrace grafted fruit trees, hibiscus, bougainvillea & lawn turf rolls for Indian home gardens from Nandi Nursery & Gardens.",
+    keywords: [
+      "home garden plants online",
+      "terrace garden plants nursery",
+      "indoor plants nursery",
+      "flowering plants for indian home garden",
+    ],
+    highlights: [
+      {
+        title: "Fruiting in 12 Months",
+        detail:
+          "Dwarf Thai Mango, Taiwan Pink Guava, and Seedless Kagzi Lime grafts suited to 20-inch planters.",
+      },
+      {
+        title: "Air-Purifying Indoor Stock",
+        detail:
+          "75% shade-acclimatized ZZ Plant, Snake Plant, Fiddle Leaf Fig, Monstera, and Areca Palms.",
+      },
+      {
+        title: "Non-Invasive Privacy Bamboo",
+        detail:
+          "Clumping Golden and Buddha Belly Bamboo that screen boundary walls cleanly.",
+      },
+    ],
+    bodyParagraphs: [
+      "Home gardens succeed when plants arrive acclimatized to real household conditions rather than forced inside chemical greenhouses. Our nursery team guides potting soil ratios, watering schedules, and sunlight placement for effortless year-round growth.",
+    ],
+    faqs: [
+      {
+        question: "Which indoor plants survive low-light bedrooms and offices?",
+        answer:
+          "Sansevieria Snake Plant, ZZ Plant (Zamioculcas), and multi-cane Areca Palms thrive cleanly in indirect room light with light fortnightly watering.",
+      },
+    ],
+  },
+  {
     slug: "bulk-plants-supplier",
     eyebrow: "DIRECT FARM-GATE INFRASTRUCTURE SUPPLY",
     h1: "India's Reliable",

@@ -36,10 +36,9 @@ export async function generateMetadata({
     description: city.metaDesc,
     path: `/city/${city.slug}`,
     keywords: [
-      `wholesale plants supplier ${city.cityName}`,
-      `bulk nursery plants ${city.cityName}`,
-      `lawn grass carpet ${city.cityName}`,
-      `landscaping plants ${city.state}`,
+      ...city.keywords,
+      ...city.cityAliases.map((a) => `plant nursery in ${a}`),
+      ...city.cityAliases.map((a) => `best gardens in ${a}`),
     ],
   });
 }
@@ -112,11 +111,22 @@ export default async function CityHubPage({
         <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 bg-[#fdfbf7] rounded-2xl p-6 sm:p-8 border border-[#1f1b16]/10 space-y-5">
             <h2 className="text-[24px] font-display font-medium text-[#1a1d19]">
-              Climate &amp; landscape alignment for {city.cityName}
+              Climate, soil &amp; areas served in {city.cityName}
             </h2>
             <p className="text-[14px] text-[#4c534a] leading-relaxed">
+              <strong>Local soil:</strong> {city.localSoilType}.{" "}
               {city.localClimateNote}
             </p>
+            <div className="flex flex-wrap gap-1.5">
+              {city.localitiesServed.map((loc) => (
+                <span
+                  key={loc}
+                  className="px-2.5 py-1 rounded-md bg-[#f7f4ee] border border-[#1f1b16]/10 text-[12px] text-[#1a1d19]"
+                >
+                  {loc}
+                </span>
+              ))}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
               <div>
                 <h3 className="text-[13px] font-medium text-[#195e3d] mb-2">

@@ -60,6 +60,11 @@ export default function HtmlSitemapPage() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/locations" className="hover:underline">
+                    Nearest nursery &amp; city hubs
+                  </Link>
+                </li>
+                <li>
                   <Link href="/wholesale-price-list" className="hover:underline">
                     Wholesale &amp; retail rate card
                   </Link>

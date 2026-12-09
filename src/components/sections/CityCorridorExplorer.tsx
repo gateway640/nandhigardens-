@@ -24,18 +24,27 @@ export function CityCorridorExplorer() {
             Direct racked transport across 28 states
           </h2>
         </div>
-        <Link
-          href="/logistics"
-          className="text-[13px] text-[#b8b4aa] hover:text-[#f2ede4] inline-flex items-center gap-1.5 shrink-0"
-        >
-          <span>Fleet details</span>
-          <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-        </Link>
+        <div className="flex flex-wrap items-center gap-4 shrink-0">
+          <Link
+            href="/locations"
+            className="text-[13px] text-[#d9a02e] hover:underline inline-flex items-center gap-1.5"
+          >
+            <span>All {cityCorridors.length} city hubs</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
+          <Link
+            href="/logistics"
+            className="text-[13px] text-[#b8b4aa] hover:text-[#f2ede4] inline-flex items-center gap-1.5"
+          >
+            <span>Fleet details</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
+        </div>
       </div>
 
-      {/* Visual City Pill Bar */}
+      {/* Visual City Pill Bar (Top 10 Priority Cities) */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-6">
-        {cityCorridors.map((c) => {
+        {cityCorridors.slice(0, 10).map((c) => {
           const active = selected.slug === c.slug;
           return (
             <button

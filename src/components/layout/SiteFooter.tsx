@@ -153,10 +153,10 @@ export function SiteFooter() {
           {/* Column 4 */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-[#f2ede4] text-[13px] font-medium border-b border-white/10 pb-2">
-              Supply corridors
+              Cities &amp; gardens
             </h3>
             <ul className="space-y-2 text-[13px]">
-              {cityCorridors.slice(0, 8).map((city) => (
+              {cityCorridors.slice(0, 10).map((city) => (
                 <li key={city.slug}>
                   <Link
                     href={`/city/${city.slug}`}
@@ -167,6 +167,14 @@ export function SiteFooter() {
                 </li>
               ))}
               <li className="pt-1">
+                <Link
+                  href="/locations"
+                  className="text-[#d9a02e] hover:underline font-medium transition-colors duration-150 block"
+                >
+                  All {cityCorridors.length} city hubs
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/sitemap"
                   className="text-[#f2ede4] hover:underline font-medium transition-colors duration-150 block"

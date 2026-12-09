@@ -18,6 +18,7 @@ import {
   createPageMetadata,
   buildBreadcrumbSchema,
   buildProductSchema,
+  buildPlantFaqSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
@@ -75,6 +76,7 @@ export default async function PlantDetailPage({
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={buildProductSchema(species)} />
+      <JsonLd data={buildPlantFaqSchema(species)} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container>

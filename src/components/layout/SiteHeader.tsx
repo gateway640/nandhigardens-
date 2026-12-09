@@ -167,14 +167,14 @@ export function SiteHeader() {
             >
               Garden design
             </Link>
+            <Link href="/locations" className={navLinkClass("/locations")}>
+              Locations
+            </Link>
             <Link
               href="/wholesale-price-list"
               className={navLinkClass("/wholesale-price-list")}
             >
               Price card
-            </Link>
-            <Link href="/logistics" className={navLinkClass("/logistics")}>
-              Logistics
             </Link>
             <Link href="/guides" className={navLinkClass("/guides")}>
               Guides
@@ -222,6 +222,7 @@ export function SiteHeader() {
                 {[
                   { label: "Home", href: "/" },
                   { label: "Catalog", href: "/catalog" },
+                  { label: "Locations", href: "/locations" },
                   { label: "Garden design", href: "/landscaping-services" },
                   { label: "Price card", href: "/wholesale-price-list" },
                   { label: "Freight calculator", href: "/bulk-quote-calculator" },

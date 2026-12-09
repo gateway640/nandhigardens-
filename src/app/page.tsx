@@ -10,6 +10,7 @@ import {
   createPageMetadata,
   buildFaqSchema,
   buildVideoObjectSchema,
+  buildNurseryGallerySchema,
   buildHomeCollectionSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -93,11 +94,13 @@ const realYardPhotos = [
 export default function HomePage() {
   const faqSchema = buildFaqSchema(globalProcurementFaqs);
   const videoSchema = buildVideoObjectSchema();
+  const gallerySchema = buildNurseryGallerySchema();
 
   return (
     <div>
       <JsonLd data={faqSchema} />
       <JsonLd data={videoSchema} />
+      <JsonLd data={gallerySchema} />
       <JsonLd data={buildHomeCollectionSchema()} />
 
       {/* 1. Visual Split Hero */}

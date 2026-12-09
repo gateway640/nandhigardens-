@@ -227,6 +227,9 @@ export function SiteFooter() {
             <Link href="/llms.txt" className="hover:text-[#f2ede4]">
               llms.txt
             </Link>
+            <Link href="/llms-full.txt" className="hover:text-[#f2ede4]">
+              llms-full.txt
+            </Link>
             <span>© {new Date().getFullYear()} {siteConfig.brandName}</span>
           </div>
         </div>

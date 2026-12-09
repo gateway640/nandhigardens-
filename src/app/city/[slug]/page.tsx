@@ -40,6 +40,11 @@ export async function generateMetadata({
       ...city.cityAliases.map((a) => `plant nursery in ${a}`),
       ...city.cityAliases.map((a) => `best gardens in ${a}`),
     ],
+    image:
+      city.region === "Coastal AP"
+        ? "/images/real/kadiam-all-india-truck-stacking.jpg"
+        : "/images/nandi-nursery-panoramic-grounds.jpg",
+    imageAlt: `Live plant nursery dispatch and gardens service for ${city.cityName}`,
   });
 }
 
@@ -52,9 +57,13 @@ export default async function CityHubPage({
   const city = getCityBySlug(slug);
   if (!city) notFound();
 
+  const nearbyCities = cityCorridors
+    .filter((c) => c.slug !== city.slug)
+    .slice(0, 8);
+
   const breadcrumbs = [
     { name: "Home", path: "/" },
-    { name: "Logistics", path: "/logistics" },
+    { name: "Locations", path: "/locations" },
     { name: city.cityName, path: `/city/${city.slug}` },
   ];
 
@@ -184,8 +193,33 @@ export default async function CityHubPage({
       </section>
 
       <section className="pb-16 bg-[#f7f4ee]">
-        <Container>
+        <Container className="space-y-10">
           <BulkQuoteCalculator />
+
+          <div className="bg-[#fdfbf7] rounded-2xl p-6 sm:p-8 border border-[#1f1b16]/10 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-[20px] font-display font-medium text-[#1a1d19]">
+                Nearby &amp; pan-India delivery hubs
+              </h2>
+              <Link
+                href="/locations"
+                className="text-[13px] font-medium text-[#195e3d] hover:underline"
+              >
+                View all {cityCorridors.length} city corridors
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {nearbyCities.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/city/${other.slug}`}
+                  className="px-3 py-1.5 rounded-lg bg-[#f7f4ee] hover:bg-[#efe9df] border border-[#1f1b16]/10 text-[13px] text-[#1a1d19] transition-colors duration-150"
+                >
+                  {other.cityName}
+                </Link>
+              ))}
+            </div>
+          </div>
         </Container>
       </section>
 

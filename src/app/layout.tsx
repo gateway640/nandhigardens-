@@ -51,6 +51,22 @@ export const metadata: Metadata = {
   publisher: siteConfig.brandName,
   alternates: {
     canonical: `${siteConfig.url}/`,
+    languages: {
+      "en-IN": `${siteConfig.url}/`,
+      en: `${siteConfig.url}/`,
+      "x-default": `${siteConfig.url}/`,
+    },
+  },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
+  other: {
+    "geo.region": "IN-AP",
+    "geo.placename": "Kadiam, Rajamahendravaram, Andhra Pradesh",
+    "geo.position": `${siteConfig.location.geo.latitude};${siteConfig.location.geo.longitude}`,
+    ICBM: `${siteConfig.location.geo.latitude}, ${siteConfig.location.geo.longitude}`,
   },
   icons: {
     icon: [{ url: siteConfig.images.logo, type: "image/jpeg" }],

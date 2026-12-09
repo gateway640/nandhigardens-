@@ -8,8 +8,9 @@ export default function manifest(): MetadataRoute.Manifest {
     description: siteConfig.seo.defaultDescription,
     start_url: "/",
     display: "standalone",
-    background_color: "#faf9f5",
-    theme_color: "#0c1f17",
+    background_color: "#f7f4ee",
+    theme_color: "#102119",
+    categories: ["shopping", "business", "lifestyle"],
     icons: [
       {
         src: siteConfig.images.logo,

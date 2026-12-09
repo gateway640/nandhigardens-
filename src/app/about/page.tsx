@@ -7,6 +7,7 @@ import {
   createPageMetadata,
   buildBreadcrumbSchema,
   buildVideoObjectSchema,
+  buildNurseryGallerySchema,
   buildAboutPageSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -38,6 +39,7 @@ export default function AboutPage() {
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={buildVideoObjectSchema()} />
+      <JsonLd data={buildNurseryGallerySchema()} />
       <JsonLd data={buildAboutPageSchema()} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">

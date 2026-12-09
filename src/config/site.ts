@@ -141,7 +141,6 @@ export const siteConfig = {
     logo: "/images/nandi-nursery-gardens-logo.jpg",
     hero: "/images/nandi-nursery-panoramic-grounds.jpg",
     ogDefault: "/images/nandi-nursery-panoramic-grounds.jpg",
-    animatedEmblem: "/images/nandi-plant-animated.svg",
     entranceBoard: "/images/real/nandi-nursery-kadiam-entrance-board.jpg",
     templeShrine: "/images/real/nandi-nursery-nandinababu-temple-shrine.jpg",
   },

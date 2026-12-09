@@ -7,7 +7,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/static/"],
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: ["Googlebot", "Googlebot-Image", "Bingbot"],
+        allow: "/",
+        disallow: ["/api/"],
       },
       {
         userAgent: [
@@ -23,6 +28,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
   };
 }

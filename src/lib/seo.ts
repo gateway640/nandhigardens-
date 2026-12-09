@@ -49,6 +49,8 @@ export function createPageMetadata({
       canonical: url,
       languages: {
         "en-IN": url,
+        en: url,
+        "x-default": url,
       },
     },
     openGraph: {
@@ -123,7 +125,13 @@ export function buildRootGraphSchema() {
         telephone: siteConfig.contact.phoneHref,
         email: siteConfig.contact.email,
         priceRange: "₹₹",
+        currenciesAccepted: "INR",
+        paymentAccepted: "Cash, UPI, NEFT, RTGS, IMPS, Bank Transfer",
         foundingDate: String(siteConfig.foundedYear),
+        foundingLocation: {
+          "@type": "Place",
+          name: `${siteConfig.location.locality}, ${siteConfig.location.region}`,
+        },
         description: siteConfig.seo.defaultDescription,
         knowsAbout: [
           "Wholesale Plant Supply",
@@ -301,7 +309,10 @@ export function buildProductSchema(species: PlantSpecies) {
     description: species.description,
     sku: species.id.toUpperCase(),
     category: species.categoryLabel,
-    image: absoluteUrl(species.image),
+    image: [
+      absoluteUrl(species.image),
+      absoluteUrl(siteConfig.images.logo),
+    ],
     brand: {
       "@type": "Brand",
       name: siteConfig.brandName,
@@ -314,13 +325,45 @@ export function buildProductSchema(species: PlantSpecies) {
       priceCurrency: "INR",
       lowPrice: String(species.wholesalePriceMin),
       highPrice: String(species.wholesalePriceMax),
+      priceValidUntil: "2027-12-31",
       offerCount: String(species.bagSizes.length),
+      itemCondition: "https://schema.org/NewCondition",
       availability: species.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       url: absoluteUrl(`/plants/${species.slug}`),
       seller: {
         "@id": `${siteConfig.url}/#organization`,
+      },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "IN",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 1,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 3,
+            unitCode: "DAY",
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "IN",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 2,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
       },
     },
     additionalProperty: [
@@ -419,6 +462,21 @@ export function buildCityServiceSchema(city: CityCorridor) {
         ],
         description: city.narrative,
         url: absoluteUrl(`/city/${city.slug}`),
+        availableChannel: {
+          "@type": "ServiceChannel",
+          serviceUrl: absoluteUrl("/contact"),
+          servicePhone: {
+            "@type": "ContactPoint",
+            telephone: siteConfig.contact.phoneHref,
+            contactType: "sales",
+          },
+        },
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [...siteConfig.contact.openingHoursSchema.days],
+          opens: siteConfig.contact.openingHoursSchema.opens,
+          closes: siteConfig.contact.openingHoursSchema.closes,
+        },
       },
     ],
   };
@@ -483,6 +541,9 @@ export function buildGuideArticleSchema(guide: HorticulturalGuide) {
 }
 
 export function buildVideoObjectSchema() {
+  if (!siteConfig.videoTour.mp4Url && !siteConfig.videoTour.youtubeEmbedUrl) {
+    return null;
+  }
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
@@ -493,11 +554,38 @@ export function buildVideoObjectSchema() {
     duration: siteConfig.videoTour.durationIso,
     contentUrl: siteConfig.videoTour.mp4Url
       ? absoluteUrl(siteConfig.videoTour.mp4Url)
-      : absoluteUrl("/about"),
-    embedUrl: siteConfig.videoTour.youtubeEmbedUrl || absoluteUrl("/about"),
+      : undefined,
+    embedUrl: siteConfig.videoTour.youtubeEmbedUrl || undefined,
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
     },
+  };
+}
+
+export function buildNurseryGallerySchema() {
+  const photos = [
+    siteConfig.images.entranceBoard,
+    "/images/real/kadiam-ficus-spiral-bonsai-topiary.jpg",
+    "/images/real/kadiam-ficus-cloud-bonsai-specimens.jpg",
+    "/images/real/kadiam-royal-palm-avenue-stock.jpg",
+    "/images/real/kadiam-areca-palm-bulk-bags.jpg",
+    "/images/real/kadiam-grafted-mango-fruiting-saplings.jpg",
+    "/images/real/kadiam-fan-palm-livistona-stock.jpg",
+    "/images/real/kadiam-all-india-truck-stacking.jpg",
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    name: "Nandi Nursery & Gardens — Kadiam Nursery & Dispatch Gallery",
+    description:
+      "Authentic field photographs from Veeravaram - Dulla Rd, Kadiam showing Ficus spiral bonsai, fruiting mango grafts, palms, and pan-India dispatch trucks.",
+    url: absoluteUrl("/about"),
+    creator: { "@id": `${siteConfig.url}/#organization` },
+    associatedMedia: photos.map((p) => ({
+      "@type": "ImageObject",
+      contentUrl: absoluteUrl(p),
+      url: absoluteUrl(p),
+    })),
   };
 }
 

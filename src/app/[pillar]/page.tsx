@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { pillarPages, getPillarBySlug } from "@/data/pillars";
 import { plantCategories } from "@/data/categories";
+import { cityCorridors } from "@/data/cities";
 import {
   createPageMetadata,
   buildBreadcrumbSchema,
@@ -37,6 +38,12 @@ export async function generateMetadata({
     description: page.metaDesc,
     path: `/${page.slug}`,
     keywords: page.keywords,
+    image: page.slug.includes("home-garden")
+      ? "/images/rooftop-terrace-garden-sanctuary.jpg"
+      : page.slug.includes("best-gardens") || page.slug.includes("nearest")
+      ? "/images/luxury-garden-design-landscaping.jpg"
+      : "/images/nandi-nursery-panoramic-grounds.jpg",
+    imageAlt: `${page.h1} ${page.h1Accent} — Nandi Nursery and Gardens`,
   });
 }
 
@@ -125,6 +132,29 @@ export default async function PillarLandingPage({
                   <ArrowRight className="w-4 h-4 text-[#195e3d]" strokeWidth={1.5} />
                 </Link>
               ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-[24px] font-display font-medium text-[#1a1d19] mb-5">
+              Direct city garden &amp; nursery delivery corridors
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {cityCorridors.slice(0, 10).map((city) => (
+                <Link
+                  key={city.slug}
+                  href={`/city/${city.slug}`}
+                  className="px-3.5 py-2 rounded-lg bg-[#fdfbf7] hover:bg-[#efe9df] border border-[#1f1b16]/10 text-[13px] font-medium text-[#1a1d19] transition-colors duration-150"
+                >
+                  {city.cityName}
+                </Link>
+              ))}
+              <Link
+                href="/locations"
+                className="px-3.5 py-2 rounded-lg bg-[#102119] text-[#f2ede4] text-[13px] font-medium"
+              >
+                All {cityCorridors.length} cities
+              </Link>
             </div>
           </div>
 

@@ -38,6 +38,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.95,
+      images: [
+        imgUrl(siteConfig.images.entranceBoard),
+        imgUrl("/images/nandi-nursery-panoramic-grounds.jpg"),
+      ],
     },
     {
       url: `${siteConfig.url}/landscaping-services`,
@@ -54,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+      images: [imgUrl("/images/real/kadiam-royal-palm-avenue-stock.jpg")],
     },
     {
       url: `${siteConfig.url}/bulk-quote-calculator`,
@@ -77,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.85,
+      images: [imgUrl("/images/rooftop-terrace-garden-sanctuary.jpg")],
     },
     {
       url: `${siteConfig.url}/about`,
@@ -114,6 +120,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.92,
+    images: [
+      imgUrl(
+        p.slug.includes("home-garden")
+          ? "/images/rooftop-terrace-garden-sanctuary.jpg"
+          : p.slug.includes("best-gardens") || p.slug.includes("nearest")
+          ? "/images/luxury-garden-design-landscaping.jpg"
+          : siteConfig.images.hero
+      ),
+    ],
   }));
 
   const categoryRoutes: MetadataRoute.Sitemap = plantCategories.map((c) => ({
@@ -137,6 +152,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: "weekly",
     priority: city.region === "Coastal AP" ? 0.94 : 0.88,
+    images: [
+      imgUrl(
+        city.region === "Coastal AP"
+          ? "/images/real/kadiam-all-india-truck-stacking.jpg"
+          : "/images/nandi-nursery-panoramic-grounds.jpg"
+      ),
+    ],
   }));
 
   const guideRoutes: MetadataRoute.Sitemap = horticulturalGuides.map((g) => ({

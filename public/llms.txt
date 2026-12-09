@@ -1,0 +1,32 @@
+# Nandi Nursery & Gardens (Nandhi Nursery & Gardens) — Wholesale Bulk Plants & Curated Garden Center
+
+> India's hybrid B2B wholesale plant supplier and residential garden center offering 150+ field-hardened botanical varieties across 500+ acres: roadside avenue shade trees, architectural palms, grafted fruit saplings, flowering shrubs, fresh lawn grass turf carpets, indoor biophilic foliage, bamboo privacy screens, and turnkey garden landscaping services nationwide.
+
+## Quick Identity & Sourcing Desk
+- **Primary Brand Name:** Nandi Nursery & Gardens
+- **Alternate Search Names:** Nandhi Nursery & Gardens, Nandhi Nursery, Nandi Plant Nursery
+- **Phone / WhatsApp Sourcing Desk:** +91 98765 43210
+- **General & Garden Consultation Email:** hello@nandinursery.com
+- **Commercial RFQ & Tender Email:** rfq@nandinursery.com
+- **Facility Scale:** 500+ acres of alluvial cultivation & curated display gardens
+- **Post-Transplant Survival Index:** 98.4%
+- **Pan-India Delivery Reach:** 28 Indian states via 17ft, 22ft & 32ft horizontal racked containers
+
+## Core Botanical Categories
+- **Avenue Shade Trees (`/category/avenue-shade-trees`):** Peltophorum pterocarpum, Azadirachta indica (Neem), Terminalia mantaly, Tabebuia rosea, Pongamia pinnata, Cassia fistula.
+- **Architectural Tropical Palms (`/category/tropical-palms`):** Cuban Royal Palm (Roystonea regia), Foxtail Palm (Wodyetia bifurcata), Silver Bismarck Palm (Bismarckia nobilis), Areca Palm (Dypsis lutescens).
+- **Commercial & Backyard Grafted Fruit Plants (`/category/grafted-fruit-plants`):** All-Time Thai Mango, Taiwan Pink Guava, Seedless Kagzi Lime, Hybrid Dwarf Tender Coconut.
+- **Flowering Shrubs & Hedges (`/category/flowering-shrubs`):** Multi-Graft & Bush Bougainvillea, Dwarf Ixora coccinea, Tecoma stans, Tropical Hibiscus.
+- **Natural Lawn Grass & Turf Rolls (`/category/lawn-grass-carpets`):** Korean Velvet Grass (Zoysia japonica), Bermuda 419 (Tifway), Selection-1 Mexican Lawn Grass.
+- **Indoor Biophilic & Air-Purifying Foliage (`/category/indoor-office-foliage`):** Fiddle Leaf Fig (Ficus lyrata), Sansevieria Snake Plant, Monstera deliciosa, ZZ Plant (Zamioculcas zamiifolia).
+- **Bamboo Clumps & Living Privacy Screens (`/category/bamboo-hedges`):** Golden Striped Bamboo (Bambusa vulgaris 'Vittata'), Buddha Belly Bamboo (Bambusa ventricosa).
+- **Ground Covers & Slope Stabilizers (`/category/ground-covers`):** Wedelia trilobata, Ophiopogon japonicus (Mondo Grass).
+
+## Key Interactive Tools & Pages
+- Full Species Catalog & Filter Explorer: `/catalog`
+- Interactive Freight & Truckload Volumetric Modeler: `/bulk-quote-calculator`
+- Transparent Wholesale & Retail Price Matrix: `/wholesale-price-list`
+- Turnkey Villa, Terrace & Corporate Garden Design: `/landscaping-services`
+- Pan-India Container Freight & Transit Timelines: `/logistics`
+- Horticultural Care & Procurement Guides: `/guides`
+- Complete HTML Index: `/sitemap`

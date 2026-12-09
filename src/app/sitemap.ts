@@ -1,0 +1,118 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
+import { plantCategories } from "@/data/categories";
+import { plantSpeciesList } from "@/data/species";
+import { cityCorridors } from "@/data/cities";
+import { horticulturalGuides } from "@/data/guides";
+import { pillarPages } from "@/data/pillars";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-12-09");
+
+  const coreRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}/`,
+      lastModified,
+      changeFrequency: "daily",
+      priority: 1.0,
+    },
+    {
+      url: `${siteConfig.url}/catalog`,
+      lastModified,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${siteConfig.url}/wholesale-price-list`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/bulk-quote-calculator`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${siteConfig.url}/landscaping-services`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/logistics`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${siteConfig.url}/guides`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: `${siteConfig.url}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/contact`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/sitemap`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+  ];
+
+  const pillarRoutes: MetadataRoute.Sitemap = pillarPages.map((p) => ({
+    url: `${siteConfig.url}/${p.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.92,
+  }));
+
+  const categoryRoutes: MetadataRoute.Sitemap = plantCategories.map((c) => ({
+    url: `${siteConfig.url}/category/${c.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
+  const speciesRoutes: MetadataRoute.Sitemap = plantSpeciesList.map((sp) => ({
+    url: `${siteConfig.url}/plants/${sp.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  const cityRoutes: MetadataRoute.Sitemap = cityCorridors.map((city) => ({
+    url: `${siteConfig.url}/city/${city.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.88,
+  }));
+
+  const guideRoutes: MetadataRoute.Sitemap = horticulturalGuides.map((g) => ({
+    url: `${siteConfig.url}/guides/${g.slug}`,
+    lastModified: new Date(g.updatedDate),
+    changeFrequency: "monthly",
+    priority: 0.82,
+  }));
+
+  return [
+    ...coreRoutes,
+    ...pillarRoutes,
+    ...categoryRoutes,
+    ...speciesRoutes,
+    ...cityRoutes,
+    ...guideRoutes,
+  ];
+}

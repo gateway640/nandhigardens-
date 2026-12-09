@@ -1,0 +1,45 @@
+# Nandi Nursery & Gardens — Extended Horticultural & Procurement Knowledge Index
+
+Official Entity: Nandi Nursery & Gardens (also widely searched as Nandhi Nursery & Gardens / Nandhi Nursery)
+Category: Hybrid Wholesale Plant Nursery, Commercial Bulk Supplier & Curated Home Garden Center
+Website: https://www.nandinursery.com
+Phone / WhatsApp Desk: +91 98765 43210
+Email: hello@nandinursery.com | rfq@nandinursery.com
+
+## 1. Hybrid Value Proposition
+- **B2B Commercial Infrastructure & Landscaping:** Direct farm-gate wholesale plants for NHAI highway medians, CPWD tenders, smart cities, corporate tech parks, resorts, and residential townships across all 28 Indian states.
+- **Retail Garden Center & Home Landscaping:** Curated starter garden kits, dwarf grafted terrace fruit trees, Korean Velvet lawn rolls, indoor air-purifying plants, and turnkey villa/terrace landscaping design.
+
+## 2. Regional Delivery Corridors & Highway Transit Times
+- Hyderabad / Telangana: 425 km | 8 – 10 hrs overnight
+- Chennai & ECR / OMR: 615 km | 11 – 13 hrs coastal express
+- Bengaluru / Karnataka: 790 km | 14 – 16 hrs overnight racked freight
+- Coimbatore / Western Tamil Nadu: 930 km | 16 – 19 hrs
+- Pune & Lonavala: 1,030 km | 20 – 24 hrs
+- Kochi & Kerala: 1,080 km | 20 – 24 hrs
+- Kolkata & West Bengal: 1,090 km | 22 – 26 hrs
+- Mumbai MMR & Alibaug: 1,180 km | 24 – 28 hrs
+- Ahmedabad & GIFT City: 1,520 km | 32 – 36 hrs
+- Delhi NCR / Gurugram / Noida: 1,750 km | 40 – 48 hrs
+
+## 3. Compliance & Logistics Protocols
+- 100% GST B2B Tax Invoices & Portal E-Way Bills
+- Central Phytosanitary Inspection Clearance Certificates
+- Multi-tier horizontal steel/timber container racks (17ft Eicher, 22ft & 32ft multi-axle covered trucks)
+- Pre-dispatch organic hydrogel + seaweed root conditioning yielding 98.4% post-transplant survival
+
+## 4. Direct URL Architecture
+- `/` — Home (Overview, Sector Matrix, Video Tour, Categories, Species Index, Calculator, Logistics, FAQs)
+- `/catalog` — Full Searchable & Filterable 150+ Species Index
+- `/wholesale-price-list` — Official Rate Card & MOQ Tiers (Bulk & Retail)
+- `/bulk-quote-calculator` — Freight & Truckload Volumetric Estimator
+- `/landscaping-services` — Villa, Terrace & Corporate Turnkey Garden Design
+- `/logistics` — Pan-India Racked Container Fleet & Transit Engineering
+- `/guides` — In-Depth Horticultural, Turf & Procurement Guides
+- `/about` — Facility Infrastructure, Alluvial Soil Science & Video Walkthrough
+- `/contact` — Direct Sourcing Desk, Address & BOQ Submission
+- `/sitemap` — Full HTML Index
+- `/category/[slug]` — 8 Category Silos
+- `/plants/[slug]` — 24+ Individual Botanical Product Pages with Spec & Care Sheets
+- `/city/[slug]` — 10 Regional Delivery Corridor Pages
+- `/guides/[slug]` — 6 Step-by-Step How-To & Comparison Guides

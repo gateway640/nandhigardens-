@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="100%" height="100%" role="img" aria-label="Animated Botanical Growth Emblem for Nandi Nursery and Gardens">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3f7f4" />
+      <stop offset="100%" stop-color="#e1ece4" />
+    </linearGradient>
+    <linearGradient id="potGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9e4d28" />
+      <stop offset="50%" stop-color="#c66b3c" />
+      <stop offset="100%" stop-color="#7f3b1c" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45a30" />
+      <stop offset="100%" stop-color="#733417" />
+    </linearGradient>
+    <linearGradient id="leafGrad1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f3d29" />
+      <stop offset="55%" stop-color="#176e47" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="leafGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532d" />
+      <stop offset="65%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#6ee7b7" />
+    </linearGradient>
+    <radialGradient id="blossomGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="60%" stop-color="#f9a8d4" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0d291d" flood-opacity="0.16" />
+    </filter>
+  </defs>
+  <style>
+    @keyframes swayMain { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(2deg); } }
+    @keyframes swayLeft { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3.5deg); } }
+    @keyframes swayRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.2deg); } }
+    @keyframes pulseSprout { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes drift { 0%, 100% { transform: translateY(0px); opacity: 0.45; } 50% { transform: translateY(-10px); opacity: 0.95; } }
+    .plant-main { transform-origin: 300px 365px; animation: swayMain 5.5s ease-in-out infinite; }
+    .leaf-left { transform-origin: 300px 285px; animation: swayLeft 4.2s ease-in-out infinite alternate; }
+    .leaf-right { transform-origin: 300px 245px; animation: swayRight 4.6s ease-in-out infinite alternate; }
+    .sprout-tip { transform-origin: 300px 135px; animation: pulseSprout 3.4s ease-in-out infinite alternate; }
+    .sparkle { animation: drift 3.2s ease-in-out infinite alternate; }
+  </style>
+  <rect width="600" height="500" fill="url(#bgGrad)" />
+  <circle cx="300" cy="235" r="185" fill="#ffffff" opacity="0.45" />
+  <circle cx="300" cy="235" r="185" fill="none" stroke="#133c29" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.2" />
+  <ellipse cx="300" cy="432" rx="145" ry="22" fill="#0d291d" opacity="0.11" />
+  <ellipse cx="300" cy="430" rx="108" ry="14" fill="#0d291d" opacity="0.15" />
+
+  <g class="plant-main" filter="url(#shadow)">
+    <path d="M300 368 Q295 270 300 135" stroke="#134e32" stroke-width="9" stroke-linecap="round" fill="none" />
+    <path d="M300 290 Q268 238 214 218" stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="none" />
+    <path d="M300 242 Q332 192 384 172" stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="none" />
+    <path d="M300 200 Q265 158 214 136" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" fill="none" />
+    <path d="M300 168 Q330 128 372 108" stroke="#15803d" stroke-width="4" stroke-linecap="round" fill="none" />
+
+    <g class="leaf-left">
+      <path d="M300 290 C236 270 166 208 156 156 C208 168 264 218 300 290 Z" fill="url(#leafGrad1)" />
+      <path d="M298 288 Q232 228 158 158" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.7" fill="none" />
+      <circle cx="206" cy="196" r="4" fill="#fde68a" opacity="0.75" class="sparkle" />
+    </g>
+
+    <g class="leaf-right">
+      <path d="M300 246 C362 226 432 174 442 124 C390 136 334 186 300 246 Z" fill="url(#leafGrad2)" />
+      <path d="M302 244 Q372 192 440 126" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.8" fill="none" />
+      <circle cx="384" cy="176" r="4.5" fill="url(#blossomGrad)" class="sparkle" />
+    </g>
+
+    <g class="leaf-left">
+      <path d="M300 198 C248 178 198 128 192 86 C234 98 274 142 300 198 Z" fill="url(#leafGrad2)" />
+      <path d="M299 196 Q248 148 194 88" stroke="#a7f3d0" stroke-width="1.8" opacity="0.75" fill="none" />
+    </g>
+
+    <g class="leaf-right">
+      <path d="M300 168 C346 148 396 106 408 66 C366 78 326 118 300 168 Z" fill="url(#leafGrad1)" />
+      <path d="M301 166 Q354 122 406 68" stroke="#6ee7b7" stroke-width="1.8" opacity="0.75" fill="none" />
+    </g>
+
+    <g class="sprout-tip">
+      <path d="M300 135 C276 98 278 58 300 40 C322 58 324 98 300 135 Z" fill="url(#leafGrad2)" />
+      <circle cx="300" cy="42" r="7" fill="url(#blossomGrad)" />
+      <circle cx="242" cy="108" r="5" fill="#f9a8d4" opacity="0.85" class="sparkle" />
+      <circle cx="362" cy="96" r="5" fill="#fde68a" opacity="0.9" class="sparkle" />
+    </g>
+
+    <ellipse cx="300" cy="366" rx="54" ry="12" fill="#2b1f16" />
+    <path d="M242 366 L256 426 Q300 436 344 426 L358 366 Z" fill="url(#potGrad)" />
+    <rect x="234" y="354" width="132" height="16" rx="6" fill="url(#rimGrad)" />
+  </g>
+</svg>

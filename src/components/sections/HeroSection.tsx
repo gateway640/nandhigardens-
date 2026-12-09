@@ -79,20 +79,20 @@ export function HeroSection() {
               </span>
             </div>
 
-            <h1 className="text-[38px] sm:text-[52px] lg:text-[58px] font-display font-medium text-[#f2ede4] tracking-[-0.025em] leading-[1.06]">
+            <h1 className="text-[32px] sm:text-[50px] lg:text-[56px] font-display font-medium text-[#f2ede4] tracking-[-0.025em] leading-[1.06]">
               Wholesale plants &amp; living gardens
             </h1>
 
-            <p className="text-[#d6d2c9] text-[16px] sm:text-[18px] leading-[1.5] max-w-[32rem]">
+            <p className="text-[#d6d2c9] text-[15px] sm:text-[18px] leading-[1.5] max-w-[32rem]">
               Direct farm-gate trees, palms, fruit grafts, turf rolls, and
               custom home landscaping across all {siteConfig.metrics.statesServed}{" "}
               Indian states.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-1">
               <Link
                 href="/catalog"
-                className="h-12 px-6 rounded-lg bg-[#d9a02e] hover:bg-[#e5ae3e] text-[#102119] font-semibold text-[14px] inline-flex items-center gap-2 transition-colors duration-150"
+                className="h-12 px-6 rounded-lg bg-[#d9a02e] hover:bg-[#e5ae3e] text-[#102119] font-semibold text-[14px] inline-flex items-center justify-center gap-2 transition-colors duration-150"
               >
                 <span>Explore plants</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -101,7 +101,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => openModal()}
-                className="h-12 px-5 rounded-lg bg-[#162b20]/90 hover:bg-[#1e372a] text-[#f2ede4] font-medium text-[14px] border border-white/15 transition-colors duration-150 cursor-pointer"
+                className="h-12 px-5 rounded-lg bg-[#162b20]/90 hover:bg-[#1e372a] text-[#f2ede4] font-medium text-[14px] border border-white/15 inline-flex items-center justify-center transition-colors duration-150 cursor-pointer"
               >
                 Request quote
               </button>
@@ -131,11 +131,11 @@ export function HeroSection() {
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0c1812]/90 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-3 right-3">
-                      <span className="block text-[14px] font-medium text-[#f2ede4] leading-tight">
+                    <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3">
+                      <span className="block text-[13px] sm:text-[14px] font-medium text-[#f2ede4] leading-tight">
                         {tile.label}
                       </span>
-                      <span className="block text-[11px] font-mono text-[#d9a02e] mt-0.5 tabular-nums">
+                      <span className="block text-[10px] sm:text-[11px] font-mono text-[#d9a02e] mt-0.5 tabular-nums truncate">
                         {tile.spec}
                       </span>
                     </div>
@@ -145,12 +145,12 @@ export function HeroSection() {
             </div>
 
             {/* Active Selection Bar */}
-            <div className="bg-[#162b20] rounded-xl px-4 py-3 border border-white/12 flex items-center justify-between gap-4">
-              <div className="text-[13px] truncate">
+            <div className="bg-[#162b20] rounded-xl px-3.5 sm:px-4 py-3 border border-white/12 flex items-center justify-between gap-3">
+              <div className="text-[13px] min-w-0 truncate">
                 <span className="text-[#f2ede4] font-medium">
                   {current.label}
                 </span>
-                <span className="text-[#8b887e] ml-2 font-mono text-[12px]">
+                <span className="hidden sm:inline text-[#8b887e] ml-2 font-mono text-[12px]">
                   {current.spec}
                 </span>
               </div>

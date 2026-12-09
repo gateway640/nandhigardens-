@@ -174,7 +174,7 @@ export function RfqModal() {
                         {items.map((item) => (
                           <div
                             key={`${item.speciesId}-${item.bagSize}`}
-                            className="flex items-center justify-between gap-3 bg-[#fdfbf7] p-2.5 rounded-lg border border-[#1f1b16]/10 text-[13px]"
+                            className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 bg-[#fdfbf7] p-2.5 rounded-lg border border-[#1f1b16]/10 text-[13px]"
                           >
                             <div className="min-w-0 flex-1">
                               <div className="font-medium text-[#1a1d19] truncate">
@@ -184,30 +184,32 @@ export function RfqModal() {
                                 {item.bagSize} • ₹{item.unitPriceMin}/unit
                               </div>
                             </div>
-                            <input
-                              type="number"
-                              min={1}
-                              value={item.quantity}
-                              onChange={(e) =>
-                                updateQty(
-                                  item.speciesId,
-                                  item.bagSize,
-                                  Number(e.target.value) || 1
-                                )
-                              }
-                              aria-label={`Quantity for ${item.name}`}
-                              className="w-20 h-8 px-2 rounded-md border border-[#1f1b16]/15 font-mono text-right text-[13px] bg-[#f7f4ee] tabular-nums"
-                            />
-                            <button
-                              type="button"
-                              onClick={() =>
-                                removeItem(item.speciesId, item.bagSize)
-                              }
-                              aria-label={`Remove ${item.name}`}
-                              className="p-1.5 text-[#6c7469] hover:text-[#dc2626] cursor-pointer"
-                            >
-                              <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                            </button>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <input
+                                type="number"
+                                min={1}
+                                value={item.quantity}
+                                onChange={(e) =>
+                                  updateQty(
+                                    item.speciesId,
+                                    item.bagSize,
+                                    Number(e.target.value) || 1
+                                  )
+                                }
+                                aria-label={`Quantity for ${item.name}`}
+                                className="w-20 h-8 px-2 rounded-md border border-[#1f1b16]/15 font-mono text-right text-[13px] bg-[#f7f4ee] tabular-nums"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  removeItem(item.speciesId, item.bagSize)
+                                }
+                                aria-label={`Remove ${item.name}`}
+                                className="p-1.5 text-[#6c7469] hover:text-[#dc2626] cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" strokeWidth={1.5} />
+                              </button>
+                            </div>
                           </div>
                         ))}
                       </div>

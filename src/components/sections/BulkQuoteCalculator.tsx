@@ -165,21 +165,24 @@ Indicative Total: ₹${calculation.grandTotal.toLocaleString("en-IN")}`;
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Visual Controls */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-            {(Object.keys(CATEGORY_PRESETS) as CategoryCalcKey[]).map((key) => {
-              const p = CATEGORY_PRESETS[key];
-              const active = catKey === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => handleCatSelect(key)}
-                  className={`rounded-xl overflow-hidden border text-left transition-colors duration-150 cursor-pointer ${
-                    active
-                      ? "border-[#102119] bg-[#102119] text-[#f2ede4]"
-                      : "border-[#1f1b16]/12 bg-[#f7f4ee] text-[#1a1d19] hover:bg-[#efe9df]"
-                  }`}
-                >
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            {(Object.keys(CATEGORY_PRESETS) as CategoryCalcKey[]).map(
+              (key, idx) => {
+                const p = CATEGORY_PRESETS[key];
+                const active = catKey === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => handleCatSelect(key)}
+                    className={`rounded-xl overflow-hidden border text-left transition-colors duration-150 cursor-pointer ${
+                      idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                    } ${
+                      active
+                        ? "border-[#102119] bg-[#102119] text-[#f2ede4]"
+                        : "border-[#1f1b16]/12 bg-[#f7f4ee] text-[#1a1d19] hover:bg-[#efe9df]"
+                    }`}
+                  >
                   <div className="relative aspect-[16/9] w-full bg-[#efe9df]">
                     <Image
                       src={p.image}

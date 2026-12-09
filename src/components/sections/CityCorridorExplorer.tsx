@@ -96,7 +96,7 @@ export function CityCorridorExplorer() {
 
         <Link
           href={`/city/${selected.slug}`}
-          className="h-10 px-5 rounded-lg bg-[#d9a02e] hover:bg-[#e5ae3e] text-[#102119] font-semibold text-[13px] inline-flex items-center gap-2 shrink-0 transition-colors duration-150"
+          className="w-full lg:w-auto h-10 px-5 rounded-lg bg-[#d9a02e] hover:bg-[#e5ae3e] text-[#102119] font-semibold text-[13px] inline-flex items-center justify-center gap-2 shrink-0 transition-colors duration-150"
         >
           <span>Open {selected.cityName} hub</span>
           <ArrowRight className="w-4 h-4" strokeWidth={1.5} />

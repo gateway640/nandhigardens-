@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { QuoteProvider } from "@/context/QuoteContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { RfqModal } from "@/components/sections/RfqModal";
 
 const fraunces = Fraunces({
@@ -116,6 +117,7 @@ export default function RootLayout({
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <MobileActionBar />
           <RfqModal />
         </QuoteProvider>
       </body>

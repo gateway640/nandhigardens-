@@ -152,18 +152,18 @@ export function VideoTourShowcase() {
                     setActiveIdx(idx);
                     setIsPlaying(false);
                   }}
-                  className={`flex items-center gap-3 p-2.5 rounded-xl border text-left transition-colors duration-150 cursor-pointer ${
+                  className={`flex flex-col sm:flex-row lg:flex-row sm:items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl border text-left transition-colors duration-150 cursor-pointer ${
                     active
                       ? "bg-[#102119] border-[#102119] text-[#f2ede4]"
                       : "bg-[#fdfbf7] border-[#1f1b16]/10 text-[#1a1d19] hover:bg-[#efe9df]"
                   }`}
                 >
-                  <div className="relative w-20 h-14 rounded-lg overflow-hidden shrink-0 bg-[#efe9df]">
+                  <div className="relative w-full aspect-[16/9] sm:w-20 sm:h-14 sm:aspect-auto rounded-lg overflow-hidden shrink-0 bg-[#efe9df]">
                     <Image
                       src={chap.image}
                       alt={chap.title}
                       fill
-                      sizes="80px"
+                      sizes="(max-width: 640px) 45vw, 80px"
                       className="object-cover"
                     />
                   </div>
@@ -175,11 +175,11 @@ export function VideoTourShowcase() {
                     >
                       {chap.step}
                     </span>
-                    <span className="block text-[14px] font-medium truncate">
+                    <span className="block text-[13px] sm:text-[14px] font-medium truncate">
                       {chap.title}
                     </span>
                     <span
-                      className={`block text-[12px] truncate ${
+                      className={`block text-[11px] sm:text-[12px] truncate ${
                         active ? "text-[#b8b4aa]" : "text-[#6c7469]"
                       }`}
                     >

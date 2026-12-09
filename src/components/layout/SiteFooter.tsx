@@ -11,7 +11,7 @@ import { Container } from "@/components/ui/Container";
 export function SiteFooter() {
   return (
     <footer className="bg-[#0c1812] text-[#b8b4aa] border-t border-white/10">
-      <Container className="py-16">
+      <Container className="pt-14 pb-24 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-5">

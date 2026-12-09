@@ -483,3 +483,147 @@ export function buildVideoObjectSchema() {
     },
   };
 }
+
+export function buildHomeCollectionSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Nandi Nursery & Gardens Plant Divisions",
+    numberOfItems: plantCategories.length,
+    itemListElement: plantCategories.map((cat, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: cat.name,
+      url: absoluteUrl(`/category/${cat.slug}`),
+    })),
+  };
+}
+
+export function buildCatalogCollectionSchema(speciesList: PlantSpecies[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Complete Botanical & Wholesale Plant Catalog",
+    url: absoluteUrl("/catalog"),
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: speciesList.length,
+      itemListElement: speciesList.map((sp, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: `${sp.name} (${sp.botanicalName})`,
+        url: absoluteUrl(`/plants/${sp.slug}`),
+      })),
+    },
+  };
+}
+
+export function buildLocationsDirectorySchema(cities: CityCorridor[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Nearest Nursery Hubs & City Garden Delivery Across India",
+    url: absoluteUrl("/locations"),
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: cities.length,
+      itemListElement: cities.map((c, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: `Best Gardens & Plant Nursery in ${c.cityName}, ${c.state}`,
+        url: absoluteUrl(`/city/${c.slug}`),
+      })),
+    },
+  };
+}
+
+export function buildPriceCatalogSchema(speciesList: PlantSpecies[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "2026 Wholesale & Retail Nursery Price List",
+    url: absoluteUrl("/wholesale-price-list"),
+    itemListElement: speciesList.map((sp) => ({
+      "@type": "Offer",
+      name: sp.name,
+      url: absoluteUrl(`/plants/${sp.slug}`),
+      priceCurrency: "INR",
+      price: String(sp.wholesalePriceMin),
+      availability: "https://schema.org/InStock",
+    })),
+  };
+}
+
+export function buildCalculatorAppSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Bulk Plant & Container Freight Volumetric Modeler",
+    url: absoluteUrl("/bulk-quote-calculator"),
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+    provider: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
+export function buildLogisticsServiceSchema(cities: CityCorridor[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Pan-India Live Plant Container Freight & Transit",
+    serviceType: "Agricultural Freight & Racked Plant Delivery",
+    url: absoluteUrl("/logistics"),
+    provider: { "@id": `${siteConfig.url}/#organization` },
+    areaServed: cities.map((c) => ({
+      "@type": "City",
+      name: c.cityName,
+    })),
+  };
+}
+
+export function buildGuidesIndexSchema(guides: HorticulturalGuide[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Horticultural Guides & Spec Manuals",
+    url: absoluteUrl("/guides"),
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: guides.length,
+      itemListElement: guides.map((g, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: g.title,
+        url: absoluteUrl(`/guides/${g.slug}`),
+      })),
+    },
+  };
+}
+
+export function buildAboutPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${siteConfig.brandName}`,
+    url: absoluteUrl("/about"),
+    mainEntity: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
+export function buildContactPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: `Contact ${siteConfig.brandName}`,
+    url: absoluteUrl("/contact"),
+    mainEntity: { "@id": `${siteConfig.url}/#organization` },
+  };
+}

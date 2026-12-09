@@ -161,7 +161,7 @@ export default async function CategoryPage({
                 <div className="grid grid-cols-1 sm:grid-cols-5 flex-1">
                   <Link
                     href={`/plants/${sp.slug}`}
-                    className="sm:col-span-2 relative min-h-[200px] bg-[#efe9df] block"
+                    className="sm:col-span-2 relative h-52 sm:h-auto sm:min-h-[200px] bg-[#efe9df] block"
                   >
                     <Image
                       src={sp.image}

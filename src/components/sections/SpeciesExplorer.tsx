@@ -150,11 +150,11 @@ export function SpeciesExplorer({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 pb-1">
             <button
               type="button"
               onClick={() => setCategory("all")}
-              className={`h-8 px-3 rounded-lg text-[12px] font-medium transition-colors duration-150 cursor-pointer tabular-nums ${
+              className={`h-8 px-3 rounded-lg text-[12px] font-medium shrink-0 whitespace-nowrap transition-colors duration-150 cursor-pointer tabular-nums ${
                 category === "all"
                   ? "bg-[#102119] text-[#f2ede4]"
                   : "bg-[#efe9df] text-[#4c534a] hover:text-[#1a1d19]"
@@ -167,7 +167,7 @@ export function SpeciesExplorer({
                 key={cat.slug}
                 type="button"
                 onClick={() => setCategory(cat.slug)}
-                className={`h-8 px-3 rounded-lg text-[12px] font-medium transition-colors duration-150 cursor-pointer ${
+                className={`h-8 px-3 rounded-lg text-[12px] font-medium shrink-0 whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                   category === cat.slug
                     ? "bg-[#102119] text-[#f2ede4]"
                     : "bg-[#efe9df] text-[#4c534a] hover:text-[#1a1d19]"

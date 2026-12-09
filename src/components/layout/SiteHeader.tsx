@@ -34,18 +34,18 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 w-full">
       {/* Top Sourcing Bar */}
       <div className="bg-[#0c1812] text-[#b8b4aa] border-b border-white/10">
-        <Container className="h-9 flex items-center justify-between gap-4 text-[12px]">
-          <p className="truncate">
+        <Container className="h-9 flex items-center justify-between gap-3 text-[12px]">
+          <p className="truncate min-w-0">
             <span className="text-[#f2ede4] font-medium">
-              {siteConfig.metrics.acreage} acres wholesale nursery &amp; garden center
+              {siteConfig.metrics.acreage} acres nursery
             </span>
             <span className="hidden md:inline text-[#8b887e]">
               {" "}
-              — Direct farm-gate bulk supply and home garden design pan-India
+              — Direct wholesale supply &amp; curated home gardens pan-India
             </span>
           </p>
 
-          <div className="flex items-center gap-4 shrink-0 whitespace-nowrap tabular-nums">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0 whitespace-nowrap tabular-nums">
             <a
               href={`mailto:${siteConfig.contact.email}`}
               className="hidden lg:inline-flex items-center gap-2 hover:text-[#f2ede4] transition-colors duration-150"
@@ -55,10 +55,13 @@ export function SiteHeader() {
             </a>
             <a
               href={`tel:${siteConfig.contact.phoneHref}`}
-              className="inline-flex items-center gap-2 text-[#f2ede4] font-medium hover:text-[#d9a02e] transition-colors duration-150"
+              className="inline-flex items-center gap-1.5 text-[#f2ede4] font-medium hover:text-[#d9a02e] transition-colors duration-150"
             >
               <Phone className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span>{siteConfig.contact.phoneDisplay}</span>
+              <span className="hidden xs:inline sm:inline">
+                {siteConfig.contact.phoneDisplay}
+              </span>
+              <span className="sm:hidden">Call</span>
             </a>
             <a
               href={buildWhatsAppUrl()}
@@ -67,22 +70,22 @@ export function SiteHeader() {
               className="inline-flex items-center gap-1.5 text-[#d9a02e] hover:text-[#e5ae3e] font-medium transition-colors duration-150"
             >
               <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span className="hidden sm:inline">WhatsApp desk</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </Container>
       </div>
 
-      {/* Main Navigation Bar (Quiet 64px Header) */}
+      {/* Main Navigation Bar */}
       <div className="bg-[#fdfbf7]/95 backdrop-blur-md border-b border-[#1f1b16]/10">
-        <Container className="h-16 flex items-center justify-between gap-6">
+        <Container className="h-16 flex items-center justify-between gap-3">
           {/* Logo + Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-3 shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#1f1b16]/15 bg-white shrink-0">
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#1f1b16]/15 bg-white shrink-0">
               <Image
                 src={siteConfig.images.logo}
                 alt="Nandi Nursery and Gardens Seal"
@@ -92,17 +95,17 @@ export function SiteHeader() {
                 className="object-cover"
               />
             </div>
-            <div className="leading-tight">
-              <span className="block font-display text-[17px] font-medium text-[#102119] tracking-[-0.015em]">
+            <div className="leading-tight min-w-0">
+              <span className="block font-display text-[15px] sm:text-[17px] font-medium text-[#102119] tracking-[-0.015em] truncate">
                 Nandi Nursery &amp; Gardens
               </span>
-              <span className="block text-[12px] text-[#6c7469]">
+              <span className="block text-[11px] sm:text-[12px] text-[#6c7469] truncate">
                 Wholesale &amp; Garden Center
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation (Clean 6-Item Set) */}
+          {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-1"
@@ -181,8 +184,8 @@ export function SiteHeader() {
             </Link>
           </nav>
 
-          {/* Right Quiet Link + Primary Action */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Right Actions */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/contact"
               className="hidden sm:inline-flex px-3 py-2 rounded-lg text-[14px] font-medium text-[#4c534a] hover:text-[#1a1d19] transition-colors duration-150"
@@ -193,7 +196,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => openModal()}
-              className="h-9 px-4 rounded-lg bg-[#102119] hover:bg-[#195e3d] text-[#f2ede4] font-medium text-[13px] transition-colors duration-150 cursor-pointer tabular-nums"
+              className="hidden sm:inline-flex items-center h-9 px-4 rounded-lg bg-[#102119] hover:bg-[#195e3d] text-[#f2ede4] font-medium text-[13px] transition-colors duration-150 cursor-pointer tabular-nums"
             >
               Request quote{items.length > 0 ? ` (${items.length})` : ""}
             </button>
@@ -203,34 +206,33 @@ export function SiteHeader() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle Menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-lg border border-[#1f1b16]/15 text-[#1a1d19]"
+              className="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-lg border border-[#1f1b16]/15 text-[#1a1d19] bg-[#f7f4ee]"
             >
               {mobileOpen ? (
-                <X className="w-4 h-4" strokeWidth={1.5} />
+                <X className="w-5 h-5" strokeWidth={1.5} />
               ) : (
-                <Menu className="w-4 h-4" strokeWidth={1.5} />
+                <Menu className="w-5 h-5" strokeWidth={1.5} />
               )}
             </button>
           </div>
         </Container>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Menu Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-[#fdfbf7] border-t border-[#1f1b16]/10 py-4">
+          <div className="lg:hidden bg-[#fdfbf7] border-t border-[#1f1b16]/10 py-4 max-h-[75vh] overflow-y-auto shadow-lg">
             <Container className="space-y-4">
               <div className="grid grid-cols-2 gap-2 text-[13px] font-medium">
                 {[
                   { label: "Home", href: "/" },
-                  { label: "Catalog", href: "/catalog" },
-                  { label: "Locations", href: "/locations" },
+                  { label: "Plant catalog", href: "/catalog" },
+                  { label: "Cities & locations", href: "/locations" },
                   { label: "Garden design", href: "/landscaping-services" },
                   { label: "Price card", href: "/wholesale-price-list" },
                   { label: "Freight calculator", href: "/bulk-quote-calculator" },
                   { label: "Logistics", href: "/logistics" },
                   { label: "Guides", href: "/guides" },
-                  { label: "About & video", href: "/about" },
+                  { label: "About & tour", href: "/about" },
                   { label: "Contact", href: "/contact" },
-                  { label: "Sitemap", href: "/sitemap" },
                 ].map((item) => (
                   <Link
                     key={item.href}
@@ -242,8 +244,11 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </div>
+
               <div className="pt-3 border-t border-[#1f1b16]/10">
-                <p className="text-[12px] text-[#6c7469] mb-2">Plant divisions</p>
+                <p className="text-[12px] text-[#6c7469] mb-2">
+                  Botanical divisions
+                </p>
                 <div className="grid grid-cols-2 gap-2 text-[13px]">
                   {plantCategories.map((cat) => (
                     <Link

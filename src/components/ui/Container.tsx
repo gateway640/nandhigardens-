@@ -11,7 +11,7 @@ export function Container({
 }) {
   return (
     <div
-      className={`mx-auto w-full px-6 sm:px-8 lg:px-12 ${
+      className={`mx-auto w-full px-4 sm:px-6 lg:px-10 ${
         narrow ? "max-w-4xl" : "max-w-[1280px]"
       } ${className}`}
     >

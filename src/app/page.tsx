@@ -10,6 +10,7 @@ import {
   createPageMetadata,
   buildFaqSchema,
   buildVideoObjectSchema,
+  buildHomeCollectionSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
@@ -66,6 +67,7 @@ export default function HomePage() {
     <div>
       <JsonLd data={faqSchema} />
       <JsonLd data={videoSchema} />
+      <JsonLd data={buildHomeCollectionSchema()} />
 
       {/* 1. Visual Split Hero */}
       <HeroSection />

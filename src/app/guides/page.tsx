@@ -3,7 +3,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { horticulturalGuides } from "@/data/guides";
-import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
+import {
+  createPageMetadata,
+  buildBreadcrumbSchema,
+  buildGuidesIndexSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -31,6 +35,7 @@ export default function GuidesIndexPage() {
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={buildGuidesIndexSchema(horticulturalGuides)} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="space-y-4">

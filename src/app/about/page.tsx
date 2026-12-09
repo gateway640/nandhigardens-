@@ -6,6 +6,7 @@ import {
   createPageMetadata,
   buildBreadcrumbSchema,
   buildVideoObjectSchema,
+  buildAboutPageSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
@@ -36,6 +37,7 @@ export default function AboutPage() {
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={buildVideoObjectSchema()} />
+      <JsonLd data={buildAboutPageSchema()} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

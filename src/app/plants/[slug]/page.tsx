@@ -24,6 +24,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AddSpeciesToQuoteButton } from "@/components/sections/OpenQuoteButton";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 
 export async function generateStaticParams() {
@@ -70,6 +71,23 @@ export default async function PlantDetailPage({
     { name: "Home", path: "/" },
     { name: species.categoryLabel, path: `/category/${species.category}` },
     { name: species.name, path: `/plants/${species.slug}` },
+  ];
+
+  const plantFaqs = [
+    {
+      question: `How much sunlight and water does ${species.name} (${species.botanicalName}) need?`,
+      answer: `${species.name} thrives in ${species.sunlight} exposure with ${species.waterNeed} watering. ${species.careInstructions}`,
+    },
+    {
+      question: `What is the recommended planting spacing and size for ${species.name}?`,
+      answer: `We supply ${species.name} at ${species.heightRange} in ${species.bagSizes.join(
+        ", "
+      )}. Recommended spacing: ${species.plantingSpacing}.`,
+    },
+    {
+      question: `What is the wholesale and retail price range for ${species.name}?`,
+      answer: `Direct farm-gate wholesale rates start from ₹${species.wholesalePriceMin} to ₹${species.wholesalePriceMax} (MOQ ${species.moq} units), with single home-garden packs starting from ₹${species.retailPriceMin}.`,
+    },
   ];
 
   return (
@@ -336,6 +354,15 @@ export default async function PlantDetailPage({
           </Container>
         </section>
       )}
+
+      <section className="py-14 bg-[#f7f4ee] border-t border-[#1f1b16]/10">
+        <Container narrow>
+          <h2 className="text-[24px] font-display font-medium text-[#1a1d19] mb-6 text-center">
+            {species.name} FAQs
+          </h2>
+          <FaqAccordion items={plantFaqs} />
+        </Container>
+      </section>
 
       <FinalCtaBanner />
     </div>

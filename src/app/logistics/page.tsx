@@ -1,6 +1,11 @@
 import React from "react";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
-import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
+import { cityCorridors } from "@/data/cities";
+import {
+  createPageMetadata,
+  buildBreadcrumbSchema,
+  buildLogisticsServiceSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -48,6 +53,7 @@ export default function LogisticsPage() {
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={buildLogisticsServiceSchema(cityCorridors)} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="space-y-4">

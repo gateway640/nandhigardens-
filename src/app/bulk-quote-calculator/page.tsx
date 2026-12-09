@@ -1,5 +1,9 @@
 import React from "react";
-import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
+import {
+  createPageMetadata,
+  buildBreadcrumbSchema,
+  buildCalculatorAppSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -27,6 +31,7 @@ export default function BulkQuoteCalculatorPage() {
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={buildCalculatorAppSchema()} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="space-y-4">

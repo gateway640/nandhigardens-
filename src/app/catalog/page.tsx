@@ -3,7 +3,11 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { plantSpeciesList } from "@/data/species";
 import { plantCategories } from "@/data/categories";
-import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
+import {
+  createPageMetadata,
+  buildBreadcrumbSchema,
+  buildCatalogCollectionSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -39,6 +43,7 @@ export default async function CatalogPage({
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={buildCatalogCollectionSchema(plantSpeciesList)} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="space-y-4">

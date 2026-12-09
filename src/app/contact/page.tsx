@@ -1,7 +1,11 @@
 import React from "react";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { siteConfig, buildWhatsAppUrl } from "@/config/site";
-import { createPageMetadata, buildBreadcrumbSchema } from "@/lib/seo";
+import {
+  createPageMetadata,
+  buildBreadcrumbSchema,
+  buildContactPageSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -28,6 +32,7 @@ export default function ContactPage() {
   return (
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={buildContactPageSchema()} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="space-y-4">

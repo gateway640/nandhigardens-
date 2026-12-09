@@ -8,11 +8,13 @@ import {
   createPageMetadata,
   buildBreadcrumbSchema,
   buildServicesCatalogSchema,
+  buildFaqSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { OpenQuoteButton } from "@/components/sections/OpenQuoteButton";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 
 export const metadata = createPageMetadata({
@@ -29,6 +31,20 @@ export const metadata = createPageMetadata({
   ],
 });
 
+const gardenFaqs = [
+  {
+    question:
+      "Do you design and build home gardens in Vizag, Vijayawada, and South India?",
+    answer:
+      "Yes! Our landscaping crews handle soil preparation, Korean Velvet or Bermuda turf installation, privacy bamboo, drip irrigation, and terrace gardening across Vizag, Vijayawada, Rajahmundry, Hyderabad, Bengaluru, and Chennai.",
+  },
+  {
+    question: "How long does residential lawn and garden setup take?",
+    answer:
+      "Balcony and rooftop terrace installations finish in 2 to 5 days, while complete villa soil grading, lawn turf, palm placement, and automated drip lines finish in 7 to 21 days.",
+  },
+];
+
 export default function LandscapingServicesPage() {
   const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -39,6 +55,7 @@ export default function LandscapingServicesPage() {
     <div>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={buildServicesCatalogSchema(gardenServices)} />
+      <JsonLd data={buildFaqSchema(gardenFaqs)} />
 
       <section className="bg-[#102119] text-[#f2ede4] py-16 border-b border-white/10">
         <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -140,6 +157,15 @@ export default function LandscapingServicesPage() {
               ))}
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section className="py-14 bg-[#fdfbf7] border-t border-[#1f1b16]/10">
+        <Container narrow>
+          <h2 className="text-[24px] sm:text-[28px] font-display font-medium text-[#1a1d19] mb-6 text-center">
+            Garden landscaping FAQs
+          </h2>
+          <FaqAccordion items={gardenFaqs} />
         </Container>
       </section>
 

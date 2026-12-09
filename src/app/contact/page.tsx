@@ -1,5 +1,6 @@
 import React from "react";
-import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, MapPin, Clock, MessageCircle, ExternalLink } from "lucide-react";
 import { siteConfig, buildWhatsAppUrl } from "@/config/site";
 import {
   createPageMetadata,
@@ -61,16 +62,25 @@ export default function ContactPage() {
             <div className="space-y-4 text-[13px]">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#195e3d] shrink-0 mt-1" strokeWidth={1.5} />
-                <div>
+                <div className="space-y-1.5">
                   <strong className="text-[#1a1d19] font-medium block">
                     Nursery &amp; loading yard
                   </strong>
-                  <span className="text-[#4c534a]">
+                  <span className="text-[#4c534a] block">
                     {siteConfig.location.streetAddress},{" "}
                     {siteConfig.location.locality}, {siteConfig.location.region}{" "}
                     – {siteConfig.location.postalCode},{" "}
                     {siteConfig.location.countryName}
                   </span>
+                  <a
+                    href={siteConfig.location.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#195e3d] hover:underline"
+                  >
+                    <span>Open exact location in Google Maps</span>
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </a>
                 </div>
               </div>
 
@@ -78,13 +88,19 @@ export default function ContactPage() {
                 <Phone className="w-4 h-4 text-[#195e3d] shrink-0 mt-1" strokeWidth={1.5} />
                 <div>
                   <strong className="text-[#1a1d19] font-medium block">
-                    Phone &amp; WhatsApp
+                    Direct phone &amp; WhatsApp
                   </strong>
                   <a
                     href={`tel:${siteConfig.contact.phoneHref}`}
                     className="font-mono text-[#195e3d] hover:underline block tabular-nums"
                   >
-                    {siteConfig.contact.phoneDisplay}
+                    {siteConfig.contact.phoneDisplay} (Mogalapu Hari Chandra Prasad)
+                  </a>
+                  <a
+                    href={`tel:${siteConfig.contact.secondaryPhoneHref}`}
+                    className="font-mono text-[#195e3d] hover:underline block tabular-nums mt-0.5"
+                  >
+                    {siteConfig.contact.secondaryPhoneDisplay} (Mogalapu Tharun Teja)
                   </a>
                 </div>
               </div>
@@ -123,15 +139,36 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full h-11 px-4 rounded-lg bg-[#195e3d] hover:bg-[#102119] text-[#f2ede4] font-medium text-[13px] inline-flex items-center justify-center gap-2 transition-colors duration-150"
-            >
-              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
-              <span>Start WhatsApp chat</span>
-            </a>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-11 px-4 rounded-lg bg-[#195e3d] hover:bg-[#102119] text-[#f2ede4] font-medium text-[13px] inline-flex items-center justify-center gap-2 transition-colors duration-150"
+              >
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                <span>Start WhatsApp chat</span>
+              </a>
+              <a
+                href={siteConfig.location.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-11 px-4 rounded-lg bg-[#f7f4ee] hover:bg-[#efe9df] text-[#102119] font-medium text-[13px] border border-[#1f1b16]/15 inline-flex items-center justify-center gap-2 transition-colors duration-150"
+              >
+                <MapPin className="w-4 h-4 text-[#195e3d]" strokeWidth={1.5} />
+                <span>Google Maps Pin</span>
+              </a>
+            </div>
+
+            <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#1f1b16]/10">
+              <Image
+                src={siteConfig.images.entranceBoard}
+                alt="Nandi Nursery and Gardens entrance gate on Veeravaram - Dulla Rd Kadiam"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-top"
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-7">

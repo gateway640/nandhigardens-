@@ -3,7 +3,8 @@
  * Update NEXT_PUBLIC_SITE_URL in .env.local (or below) before production deployment.
  */
 
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nandinursery.com";
+const rawUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.nandinurserygardens.com";
 const normalizedUrl = rawUrl.replace(/\/+$/, "");
 
 export const siteConfig = {
@@ -23,13 +24,34 @@ export const siteConfig = {
   language: "en-IN",
   foundedYear: 2012,
 
+  /** Nursery Founders & Leadership */
+  founders: [
+    {
+      name: "Mogalapu Hari Chandra Prasad",
+      role: "Founder & Chief Horticulturist",
+      image: "/images/real/founder-mogalapu-hari-chandra-prasad.jpg",
+      phone: "+91 95054 54679",
+      phoneHref: "+919505454679",
+    },
+    {
+      name: "Mogalapu Tharun Teja",
+      role: "Co-Founder & Dispatch Operations",
+      image: "/images/real/founder-mogalapu-tharun-teja.jpg",
+      phone: "+91 99125 75511",
+      phoneHref: "+919912575511",
+      email: "tharun2493415@gmail.com",
+    },
+  ],
+
   /** Direct Contact & Sourcing Desk */
   contact: {
-    phoneDisplay: "+91 98765 43210",
-    phoneHref: "+919876543210",
-    whatsappNumber: "919876543210",
-    email: "hello@nandinursery.com",
-    rfqEmail: "rfq@nandinursery.com",
+    phoneDisplay: "+91 95054 54679",
+    phoneHref: "+919505454679",
+    secondaryPhoneDisplay: "+91 99125 75511",
+    secondaryPhoneHref: "+919912575511",
+    whatsappNumber: "919505454679",
+    email: "Nandinurserygardens@gmail.com",
+    rfqEmail: "tharun2493415@gmail.com",
     operatingHours: "Daily: 07:00 AM – 07:00 PM IST (Dispatch 24/7)",
     openingHoursSchema: {
       days: [
@@ -48,17 +70,17 @@ export const siteConfig = {
 
   /** Headquarters & Primary Growing Corridor */
   location: {
-    streetAddress: "Nursery Boulevard, NH-16 Horticulture Belt",
-    locality: "Kadiyam – Rajahmundry Corridor",
+    streetAddress: "Veeravaram - Dulla Rd, near NandinaBabu Temple",
+    locality: "Kadiam, Rajamahendravaram",
     region: "Andhra Pradesh",
     postalCode: "533126",
     country: "IN",
     countryName: "India",
     geo: {
-      latitude: 16.9174,
-      longitude: 81.8344,
+      latitude: 16.8767,
+      longitude: 81.8295,
     },
-    mapsUrl: "https://maps.google.com/?q=16.9174,81.8344",
+    mapsUrl: "https://share.google/r1NXd4jybayPZUoiV",
   },
 
   /** Priority Local & National Areas Served (feeds Schema.org LocalBusiness & GardenStore) */
@@ -120,6 +142,8 @@ export const siteConfig = {
     hero: "/images/nandi-nursery-panoramic-grounds.jpg",
     ogDefault: "/images/nandi-nursery-panoramic-grounds.jpg",
     animatedEmblem: "/images/nandi-plant-animated.svg",
+    entranceBoard: "/images/real/nandi-nursery-kadiam-entrance-board.jpg",
+    templeShrine: "/images/real/nandi-nursery-nandinababu-temple-shrine.jpg",
   },
 
   /** Social Profiles */

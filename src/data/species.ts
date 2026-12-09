@@ -295,9 +295,9 @@ export const plantSpeciesList: PlantSpecies[] = [
     truckCapacityPer17ft: 70,
     featured: true,
     inStock: true,
-    image: "/images/avenue-shade-trees-palms-wholesale.jpg",
+    image: "/images/real/kadiam-royal-palm-avenue-stock.jpg",
     imageAlt:
-      "Cuban Royal Palm Roystonea regia tall landscape specimens at Nandi Nursery",
+      "Tall bagged Cuban Royal Palm Roystonea regia specimens lined along Kadiam nursery lane",
     metaTitle:
       "Cuban Royal Palm (Roystonea regia) Wholesale & Specimen Supplier | Nandi Nursery",
     metaDesc:
@@ -340,9 +340,9 @@ export const plantSpeciesList: PlantSpecies[] = [
     truckCapacityPer17ft: 85,
     featured: true,
     inStock: true,
-    image: "/images/luxury-garden-design-landscaping.jpg",
+    image: "/images/real/kadiam-palm-truck-loading-crew.jpg",
     imageAlt:
-      "Foxtail Palm Wodyetia bifurcata poolside landscape specimens at Nandi Nursery",
+      "Ringed Foxtail and Royal Palms being loaded onto container truck at Nandi Nursery Kadiam",
     metaTitle:
       "Foxtail Palm (Wodyetia bifurcata) Bulk & Garden Supplier | Nandi Nursery",
     metaDesc:
@@ -429,9 +429,9 @@ export const plantSpeciesList: PlantSpecies[] = [
     truckCapacityPer17ft: 450,
     featured: true,
     inStock: true,
-    image: "/images/indoor-biophilic-foliage-greenhouse.jpg",
+    image: "/images/real/kadiam-areca-palm-bulk-bags.jpg",
     imageAlt:
-      "Multi-stem Areca Palm Dypsis lutescens specimens in terracotta and nursery planters",
+      "Lush multi-cane Areca Palm Dypsis lutescens in wholesale grow bags at Nandi Nursery Kadiam",
     metaTitle:
       "Areca Palm (Dypsis lutescens) Wholesale & Home Indoor Supplier | Nandi Nursery",
     metaDesc:
@@ -476,9 +476,9 @@ export const plantSpeciesList: PlantSpecies[] = [
     truckCapacityPer17ft: 850,
     featured: true,
     inStock: true,
-    image: "/images/grafted-fruit-saplings-mango-guava.jpg",
+    image: "/images/real/kadiam-grafted-mango-fruiting-saplings.jpg",
     imageAlt:
-      "Certified All-Time Thai Mango grafted saplings with glossy leaves at Nandi Nursery",
+      "Grafted mango saplings actively bearing mangoes in nursery polybags at Nandi Nursery Kadiam",
     metaTitle:
       "Thai All-Time Mango Grafted Plants Wholesale & Home Garden | Nandi Nursery",
     metaDesc:
@@ -1351,6 +1351,100 @@ export const plantSpeciesList: PlantSpecies[] = [
       "zz plant wholesale price india",
       "zamioculcas zamiifolia nursery",
       "low light office indoor plants",
+    ],
+  },
+  {
+    id: "ficus-spiral-cloud-bonsai",
+    slug: "ficus-microcarpa-bonsai-cloud-topiary",
+    name: "Ficus Spiral & Cloud Bonsai Topiary (Sculpted Specimens)",
+    commonAliases: [
+      "Ficus Bonsai Tree",
+      "Cloud Topiary",
+      "Spiral Ficus Microcarpa",
+    ],
+    botanicalName: "Ficus microcarpa 'Cloud Topiary'",
+    family: "Moraceae",
+    category: "indoor-office-foliage",
+    categoryLabel: "Indoor Foliage",
+    tagline:
+      "Multi-tier cloud pom-poms & sculpted spiral trunks trained for villa entrances & resorts",
+    description:
+      "Signature Kadiam-trained mature Ficus bonsai and cloud topiary specimens with exposed sculpted aerial trunks, burlap-stabilized root balls, and dense manicured foliage tiers for flagship villa gardens, courtyards, and hotel drop-offs.",
+    careInstructions:
+      "Place in bright full sun or semi-shade with well-drained loamy soil; light scissor tipping every 45 days preserves crisp cloud spheres.",
+    plantingSpacing: "Focal courtyard feature or flanked villa gate pair",
+    heightRange: "5 ft to 12 ft",
+    bagSizes: ['21" grow bag', '24" reinforced root-ball', '30" specimen ball'],
+    wholesalePriceMin: 2400,
+    wholesalePriceMax: 14500,
+    retailPriceMin: 4800,
+    moq: 5,
+    retailAvailable: true,
+    sunlight: "Full Sun",
+    waterNeed: "Moderate",
+    growthRate: "Slow-Steady",
+    climateZones: ["Tropical", "Sub-Tropical", "Courtyard Specimen"],
+    primaryUse:
+      "Flagship Villa Entrances, Hotel Lobbles, Clubhouse Gardens & Focal Lawns",
+    truckCapacityPer17ft: 40,
+    featured: true,
+    inStock: true,
+    image: "/images/real/kadiam-ficus-spiral-bonsai-topiary.jpg",
+    imageAlt:
+      "Sculpted Ficus spiral and cloud bonsai topiary trees grown at Nandi Nursery Kadiam",
+    metaTitle:
+      "Ficus Bonsai & Cloud Topiary Specimens Wholesale | Kadiam Nursery India",
+    metaDesc:
+      "Buy mature sculpted Ficus microcarpa spiral and cloud topiary trees directly from Nandi Nursery & Gardens Kadiam.",
+    keywords: [
+      "ficus bonsai tree price india",
+      "cloud topiary ficus kadiam",
+      "spiral ficus landscape specimen",
+    ],
+  },
+  {
+    id: "licuala-livistona-fan-palm",
+    slug: "licuala-grandis-table-fan-palm",
+    name: "Table & Ruffled Fan Palm (Licuala Grandis & Livistona)",
+    commonAliases: ["Table Palm", "Chinese Fan Palm", "Ruffled Fan Palm"],
+    botanicalName: "Licuala grandis / Livistona rotundifolia",
+    family: "Arecaceae",
+    category: "tropical-palms",
+    categoryLabel: "Tropical Palms",
+    tagline:
+      "Pleated fan-shaped emerald foliage ideal for shaded courtyards, foyers & patio pots",
+    description:
+      "Highly sought-after compact ornamental palms featuring pleated circular fronds that bring instant resort drama to shaded verandas, covered corridors, and living room planters.",
+    careInstructions:
+      "Thrives in filtered shade to indirect morning sunlight; water regularly without waterlogging roots.",
+    plantingSpacing: "3 ft – 5 ft accent clusters or verandah pots",
+    heightRange: "2.5 ft to 6 ft",
+    bagSizes: ['10" nursery bag', '14" pot', '16" courtyard specimen'],
+    wholesalePriceMin: 160,
+    wholesalePriceMax: 850,
+    retailPriceMin: 380,
+    moq: 50,
+    retailAvailable: true,
+    sunlight: "Partial Shade",
+    waterNeed: "Moderate",
+    growthRate: "Slow-Steady",
+    climateZones: ["Tropical", "Coastal", "Shaded Courtyards"],
+    primaryUse:
+      "Shaded Verandas, Boutique Hotels, Interior Atriums & Villa Patios",
+    truckCapacityPer17ft: 320,
+    featured: true,
+    inStock: true,
+    image: "/images/real/kadiam-licuala-grandis-fan-palm.jpg",
+    imageAlt:
+      "Ruffled Licuala grandis and Livistona fan palms in polybags under shade trees at Nandi Nursery",
+    metaTitle:
+      "Licuala Grandis & Table Fan Palm Wholesale & Home Garden | Nandi Nursery",
+    metaDesc:
+      "Buy lush Licuala grandis ruffled fan palms and Livistona table palms direct from Nandi Nursery & Gardens Kadiam.",
+    keywords: [
+      "licuala grandis palm price",
+      "table palm wholesale kadiam",
+      "fan palm indoor courtyard plant",
     ],
   },
 ];

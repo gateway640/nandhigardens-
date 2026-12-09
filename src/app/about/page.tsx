@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import { CheckCircle2, Sprout } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, Sprout, Phone, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
   createPageMetadata,
@@ -74,6 +75,108 @@ export default function AboutPage() {
 
       <VideoTourShowcase />
 
+      {/* Leadership & Heritage */}
+      <section className="py-16 bg-[#fdfbf7] border-t border-[#1f1b16]/10">
+        <Container className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-[13px] font-medium text-[#195e3d]">
+                Nursery leadership
+              </p>
+              <h2 className="text-[28px] sm:text-[34px] font-display font-medium text-[#1a1d19]">
+                Meet our founders in Kadiam
+              </h2>
+            </div>
+            <a
+              href={siteConfig.location.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[13px] font-medium text-[#195e3d] hover:underline inline-flex items-center gap-1.5"
+            >
+              <MapPin className="w-4 h-4" strokeWidth={1.5} />
+              <span>Visit us on Google Maps</span>
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {siteConfig.founders.map((founder) => (
+              <div
+                key={founder.name}
+                className="bg-[#f7f4ee] rounded-2xl overflow-hidden border border-[#1f1b16]/10 flex flex-col"
+              >
+                <div className="relative aspect-[4/5] bg-[#efe9df]">
+                  <Image
+                    src={founder.image}
+                    alt={`${founder.name} — ${founder.role} at Nandi Nursery and Gardens`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="p-5 space-y-2">
+                  <span className="text-[12px] font-medium text-[#195e3d] block">
+                    {founder.role}
+                  </span>
+                  <h3 className="text-[20px] font-display font-medium text-[#1a1d19]">
+                    {founder.name}
+                  </h3>
+                  <div className="pt-1 space-y-1 text-[13px] tabular-nums">
+                    <a
+                      href={`tel:${founder.phoneHref}`}
+                      className="inline-flex items-center gap-2 text-[#195e3d] font-mono hover:underline"
+                    >
+                      <Phone className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      <span>{founder.phone}</span>
+                    </a>
+                    {"email" in founder && founder.email ? (
+                      <a
+                        href={`mailto:${founder.email}`}
+                        className="flex items-center gap-2 text-[#4c534a] font-mono text-[12px] hover:underline"
+                      >
+                        <Mail className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        <span>{founder.email}</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            <div className="bg-[#f7f4ee] rounded-2xl overflow-hidden border border-[#1f1b16]/10 flex flex-col">
+              <div className="relative aspect-[4/5] bg-[#efe9df]">
+                <Image
+                  src={siteConfig.images.templeShrine}
+                  alt="Sacred shrine near NandinaBabu Temple at Nandi Nursery Kadiam"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-5 space-y-2">
+                <span className="text-[12px] font-medium text-[#195e3d] block">
+                  Kadiam landmark
+                </span>
+                <h3 className="text-[20px] font-display font-medium text-[#1a1d19]">
+                  Veeravaram - Dulla Rd
+                </h3>
+                <p className="text-[13px] text-[#4c534a] leading-relaxed">
+                  {siteConfig.location.streetAddress},{" "}
+                  {siteConfig.location.locality},{" "}
+                  {siteConfig.location.region} –{" "}
+                  {siteConfig.location.postalCode}
+                </p>
+                <Link
+                  href="/contact"
+                  className="inline-block text-[13px] font-medium text-[#195e3d] hover:underline pt-1"
+                >
+                  Directions &amp; inquiry desk
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <section className="py-16 bg-[#fdfbf7] border-t border-[#1f1b16]/10">
         <Container className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -106,6 +209,48 @@ export default function AboutPage() {
             ))}
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                src: "/images/real/kadiam-ficus-spiral-bonsai-topiary.jpg",
+                alt: "Sculpted spiral Ficus bonsai trees in Nandi Nursery field beds",
+                label: "Spiral Ficus Bonsai",
+              },
+              {
+                src: "/images/real/kadiam-ficus-cloud-bonsai-specimens.jpg",
+                alt: "Multi-cloud burlap root-balled Ficus topiary trees",
+                label: "Cloud Topiary Stock",
+              },
+              {
+                src: "/images/real/kadiam-licuala-grandis-fan-palm.jpg",
+                alt: "Ruffled Licuala fan palms arranged in grow bags",
+                label: "Licuala & Fan Palms",
+              },
+              {
+                src: "/images/real/kadiam-grafted-mango-fruiting-saplings.jpg",
+                alt: "Fruiting grafted mango plants in black nursery polybags",
+                label: "Fruiting Mango Grafts",
+              },
+            ].map((photo) => (
+              <div
+                key={photo.label}
+                className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#1f1b16]/10 bg-[#f7f4ee]"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 25vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1812]/80 via-transparent to-transparent" />
+                <span className="absolute bottom-3.5 left-4 text-[14px] font-display font-medium text-[#f2ede4]">
+                  {photo.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
           <div className="bg-[#f7f4ee] rounded-2xl p-6 sm:p-8 border border-[#1f1b16]/10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               <h2 className="text-[24px] font-display font-medium text-[#1a1d19]">
@@ -131,11 +276,11 @@ export default function AboutPage() {
 
             <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#1f1b16]/10">
               <Image
-                src="/images/flowering-shrubs-fruit-nursery-shadehouse.jpg"
-                alt="Inside Nandi Nursery flowering shadehouse"
+                src="/images/real/nandi-nursery-kadiam-entrance-board.jpg"
+                alt="Nandi Nursery and Gardens official entrance gate with Telugu board in Kadiam"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
           </div>

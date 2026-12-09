@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
 import { cityCorridors } from "@/data/cities";
 import {
@@ -138,6 +139,48 @@ export default function LogisticsPage() {
                 prior to loading, while palm crowns travel inside breathable
                 shade-cloth sleeves inside ventilated covered containers.
               </p>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <h2 className="text-[26px] font-display font-medium text-[#1a1d19]">
+              Live loading &amp; dispatch from Kadiam yard
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  src: "/images/real/kadiam-palm-truck-loading-crew.jpg",
+                  title: "Tall palm crane & crew loading",
+                  alt: "Nursery workers carefully loading tall palms onto a commercial carrier in Kadiam",
+                },
+                {
+                  src: "/images/real/kadiam-all-india-truck-stacking.jpg",
+                  title: "Multi-layer root-bag interlocking",
+                  alt: "Stacked nursery grow bags packed inside an open transport truck",
+                },
+                {
+                  src: "/images/real/kadiam-all-india-permit-carrier.jpg",
+                  title: "All-India Permit goods fleet",
+                  alt: "All-India Permit commercial truck loaded with live nursery plants in Kadiam",
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#1f1b16]/10 bg-[#102119]"
+                >
+                  <Image
+                    src={card.src}
+                    alt={card.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c1812]/80 via-transparent to-transparent" />
+                  <h3 className="absolute bottom-4 left-4 right-4 text-[16px] font-display font-medium text-[#f2ede4]">
+                    {card.title}
+                  </h3>
+                </div>
+              ))}
             </div>
           </div>
 

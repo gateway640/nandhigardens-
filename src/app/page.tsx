@@ -59,6 +59,37 @@ const visualLandscapes = [
   },
 ];
 
+const realYardPhotos = [
+  {
+    title: "Kadiam nursery gate",
+    caption: "Veeravaram - Dulla Rd",
+    image: "/images/real/nandi-nursery-kadiam-entrance-board.jpg",
+    alt: "Nandi Nursery and Gardens teal signboard entrance in Kadiam",
+    href: "/contact",
+  },
+  {
+    title: "Ficus spiral & cloud bonsai",
+    caption: "Sculpted specimens",
+    image: "/images/real/kadiam-ficus-spiral-bonsai-topiary.jpg",
+    alt: "Sculpted Ficus microcarpa spiral bonsai trees at Nandi Nursery",
+    href: "/plants/ficus-microcarpa-bonsai-cloud-topiary",
+  },
+  {
+    title: "Table & fan palms",
+    caption: "Shaded nursery blocks",
+    image: "/images/real/kadiam-fan-palm-livistona-stock.jpg",
+    alt: "Livistona and Licuala fan palms in grow bags under palm shade",
+    href: "/plants/licuala-grandis-table-fan-palm",
+  },
+  {
+    title: "All-India loading bay",
+    caption: "Pan-India dispatch",
+    image: "/images/real/kadiam-all-india-truck-stacking.jpg",
+    alt: "Multi-tier palm and grow-bag truck loading at Nandi Nursery Kadiam",
+    href: "/logistics",
+  },
+];
+
 export default function HomePage() {
   const faqSchema = buildFaqSchema(globalProcurementFaqs);
   const videoSchema = buildVideoObjectSchema();
@@ -287,6 +318,56 @@ export default function HomePage() {
                     </h3>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#f2ede4] shrink-0" strokeWidth={1.5} />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 7B. Authentic Kadiam Yard & Dispatch Strip */}
+      <section className="py-16 bg-[#f7f4ee] border-b border-[#1f1b16]/10">
+        <Container>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-[13px] font-medium text-[#195e3d]">
+                Direct from our fields
+              </p>
+              <h2 className="text-[28px] sm:text-[34px] font-display font-medium text-[#1a1d19]">
+                Inside our Kadiam nursery &amp; dispatch yard
+              </h2>
+            </div>
+            <Link
+              href="/about"
+              className="text-[13px] font-medium text-[#195e3d] hover:underline inline-flex items-center gap-1.5"
+            >
+              <span>Meet founders &amp; grounds</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {realYardPhotos.map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#1f1b16]/10 block"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1812]/85 via-transparent to-transparent" />
+                <div className="absolute bottom-3.5 left-4 right-4">
+                  <span className="text-[11px] font-mono text-[#d9a02e] block">
+                    {item.caption}
+                  </span>
+                  <h3 className="text-[15px] sm:text-[17px] font-display font-medium text-[#f2ede4] leading-snug">
+                    {item.title}
+                  </h3>
                 </div>
               </Link>
             ))}

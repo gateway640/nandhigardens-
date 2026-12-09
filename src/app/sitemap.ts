@@ -21,6 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
       images: [
         imgUrl(siteConfig.images.hero),
+        imgUrl(siteConfig.images.entranceBoard),
+        imgUrl("/images/real/kadiam-ficus-spiral-bonsai-topiary.jpg"),
+        imgUrl("/images/real/kadiam-all-india-truck-stacking.jpg"),
         imgUrl(siteConfig.images.logo),
       ],
     },
@@ -63,6 +66,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.85,
+      images: [
+        imgUrl("/images/real/kadiam-all-india-truck-stacking.jpg"),
+        imgUrl("/images/real/kadiam-all-india-permit-carrier.jpg"),
+        imgUrl("/images/real/kadiam-palm-truck-loading-crew.jpg"),
+      ],
     },
     {
       url: `${siteConfig.url}/guides`,
@@ -75,13 +83,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.82,
-      images: [imgUrl(siteConfig.images.logo)],
+      images: [
+        imgUrl(siteConfig.images.entranceBoard),
+        imgUrl("/images/real/founder-mogalapu-hari-chandra-prasad.jpg"),
+        imgUrl("/images/real/founder-mogalapu-tharun-teja.jpg"),
+        imgUrl(siteConfig.images.templeShrine),
+        imgUrl(siteConfig.images.logo),
+      ],
     },
     {
       url: `${siteConfig.url}/contact`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+      images: [
+        imgUrl(siteConfig.images.entranceBoard),
+        imgUrl(siteConfig.images.templeShrine),
+      ],
     },
     {
       url: `${siteConfig.url}/sitemap`,

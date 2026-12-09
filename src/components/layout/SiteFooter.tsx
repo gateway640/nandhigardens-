@@ -43,13 +43,21 @@ export function SiteFooter() {
             </p>
 
             <div className="space-y-2.5 text-[13px] tabular-nums">
-              <a
-                href={`tel:${siteConfig.contact.phoneHref}`}
-                className="flex items-center gap-2.5 text-[#f2ede4] hover:text-[#d9a02e] transition-colors duration-150"
-              >
-                <Phone className="w-4 h-4 text-[#8b887e] shrink-0" strokeWidth={1.5} />
-                <span>{siteConfig.contact.phoneDisplay}</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <a
+                  href={`tel:${siteConfig.contact.phoneHref}`}
+                  className="inline-flex items-center gap-2 text-[#f2ede4] hover:text-[#d9a02e] transition-colors duration-150"
+                >
+                  <Phone className="w-4 h-4 text-[#8b887e] shrink-0" strokeWidth={1.5} />
+                  <span>{siteConfig.contact.phoneDisplay}</span>
+                </a>
+                <a
+                  href={`tel:${siteConfig.contact.secondaryPhoneHref}`}
+                  className="inline-flex items-center gap-2 text-[#b8b4aa] hover:text-[#d9a02e] transition-colors duration-150"
+                >
+                  <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+                </a>
+              </div>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
                 className="flex items-center gap-2.5 hover:text-[#f2ede4] transition-colors duration-150"
@@ -57,14 +65,19 @@ export function SiteFooter() {
                 <Mail className="w-4 h-4 text-[#8b887e] shrink-0" strokeWidth={1.5} />
                 <span>{siteConfig.contact.email}</span>
               </a>
-              <div className="flex items-start gap-2.5 text-[#8b887e]">
+              <a
+                href={siteConfig.location.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2.5 text-[#8b887e] hover:text-[#f2ede4] transition-colors duration-150"
+              >
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
                 <span>
                   {siteConfig.location.streetAddress},{" "}
                   {siteConfig.location.locality}, {siteConfig.location.region} –{" "}
                   {siteConfig.location.postalCode}
                 </span>
-              </div>
+              </a>
               <div className="flex items-center gap-2.5 text-[#8b887e]">
                 <Clock className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                 <span>{siteConfig.contact.operatingHours}</span>

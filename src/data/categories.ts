@@ -99,9 +99,9 @@ export const plantCategories: PlantCategory[] = [
     ],
     soilAndClimate:
       "Acclimatized for humid coastal and dry inland Indian climates; thrives in porous sandy loam with organic compost.",
-    image: "/images/avenue-shade-trees-palms-wholesale.jpg",
+    image: "/images/real/kadiam-royal-palm-avenue-stock.jpg",
     imageAlt:
-      "Architectural tropical palms and manicured landscape garden specimens at Nandi Nursery and Gardens",
+      "Mature bagged Royal Palms and architectural palms grown at Nandi Nursery and Gardens Kadiam yard",
     faqs: [
       {
         question:
@@ -146,9 +146,9 @@ export const plantCategories: PlantCategory[] = [
     ],
     soilAndClimate:
       "Vigorously rooted in fertile loamy media; adaptable across red soil, black cotton soil (raised beds), and terrace grow bags.",
-    image: "/images/grafted-fruit-saplings-mango-guava.jpg",
+    image: "/images/real/kadiam-grafted-mango-fruiting-saplings.jpg",
     imageAlt:
-      "Healthy grafted mango, guava, citrus lemon, and coconut fruit saplings at Nandi Nursery and Gardens",
+      "Fruiting grafted mango saplings in nursery grow bags at Nandi Nursery and Gardens Kadiam",
     faqs: [
       {
         question:
